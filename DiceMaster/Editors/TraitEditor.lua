@@ -2737,16 +2737,18 @@ function Me.TraitEditor_OnTabChanged()
 	if DiceMasterTraitEditorShopFrame:IsShown() then
 		if Me.Profile.shopModel then
 			SetPortraitTextureFromCreatureDisplayID( Me.editor.PortraitContainer.portrait, Me.Profile.shopModel )
-		else
-			SetPortraitToTexture( Me.editor.PortraitContainer.portrait, Me.Profile.shopIcon )
+		elseif Me.Profile.shopIcon then
+			Me.editor.PortraitContainer.portrait:SetTexture( Me.Profile.shopIcon )
 		end
 		if Me.Profile.shopName then
 			Me.editor.TitleContainer.TitleText:SetText( Me.Profile.shopName ) 
 		end
 	elseif DiceMasterTraitEditorInventoryFrame:IsShown() then
-		SetPortraitToTexture( Me.editor.PortraitContainer.portrait, Me.Profile.inventoryIcon )
+		if Me.Profile.inventoryIcon then
+			Me.editor.PortraitContainer.portrait:SetTexture( Me.Profile.inventoryIcon )
+		end
 	elseif DiceMasterTraitEditorBankFrame:IsShown() then
-		SetPortraitToTexture( Me.editor.PortraitContainer.portrait, "Interface/Icons/achievement_guildperk_mobilebanking" )
+		Me.editor.PortraitContainer.portrait:SetTexture( "Interface/Icons/achievement_guildperk_mobilebanking" )
 	end
 	Me.ClearCursorActions( true, true, true )
 end

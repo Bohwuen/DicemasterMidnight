@@ -477,17 +477,17 @@ end
 --              of their charges. Default=player's name
 --
 local TRAIT_USAGE = {
-	["USE1"] = "1 use"; ["USE2"] = "2 uses"; ["USE3"] = "3 uses";
-	["PASSIVE"] = "Passive";
-	["MANA1"] = "1 Mana"; ["MANA2"] = "2 Mana"; ["MANA3"] = "3 Mana";
-	["MANA4"] = "4 Mana"; ["MANA5"] = "5 Mana"; ["MANA6"] = "6 Mana";
-	["MANA7"] = "7 Mana"; ["MANA8"] = "8 Mana"; ["MANA9"] = "9 Mana";
-	["MANA10"] = "10 Mana";
-	["CHARGE1"] = "1 &cs"; ["CHARGE2"] = "2 &cp"; ["CHARGE3"] = "3 &cp";
-	["CHARGE4"] = "4 &cp"; ["CHARGE5"] = "5 &cp"; ["CHARGE6"] = "6 &cp";
-	["CHARGE7"] = "7 &cp"; ["CHARGE8"] = "8 &cp"; ["CHARGE9"] = "9 &cp"; 
-	["CHARGE10"] = "10 &cp";
-	["NONE"] = "(None)"
+	["USE1"] = "L["1 Use"]"; ["USE2"] = "L["2 Uses"]"; ["USE3"] = "L["3 Uses"]";
+	["PASSIVE"] = "L["Passive"]";
+	["MANA1"] = "L["1 Mana"]"; ["MANA2"] = "L["2 Mana"]"; ["MANA3"] = "L["3 Mana"]";
+	["MANA4"] = "L["4 Mana"]"; ["MANA5"] = "L["5 Mana"]"; ["MANA6"] = "L["6 Mana"]";
+	["MANA7"] = "L["7 Mana"]"; ["MANA8"] = "L["8 Mana"]"; ["MANA9"] = "L["9 Mana"]";
+	["MANA10"] = "L["10 Mana"]";
+	["CHARGE1"] = "L["1 Charge"]"; ["CHARGE2"] = "L["2 Charges"]"; ["CHARGE3"] = "L["3 Charges"]";
+	["CHARGE4"] = "L["4 Charges"]"; ["CHARGE5"] = "L["5 Charges"]"; ["CHARGE6"] = "L["6 Charges"]";
+	["CHARGE7"] = "L["7 Charges"]"; ["CHARGE8"] = "L["8 Charges"]"; ["CHARGE9"] = "L["9 Charges"]";
+	["CHARGE10"] = "L["10 Charges"]";
+	["NONE"] = "L["(None)"]"
 }
 
 function Me.FormatUsage( usage, name )

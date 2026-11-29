@@ -148,27 +148,27 @@ local DB_DEFAULTS = {
 
 -- Initialize traits.
 do
-	local numbers = { "One", "Two", "Three", "Four", "Five" }
+	local numbers = { L["One"], L["Two"], L["Three"], L["Four"], L["Five"] }
 	for i = 1, 5 do
 		 
 		DB_DEFAULTS.profile.traits[i] = {
-			name   = "Trait " .. numbers[i];                    -- name of trait
-			usage  = Me.TRAIT_USAGE_MODES[1];                   -- usage, see USAGE_MODES
-			range  = Me.TRAIT_RANGE_MODES[1];                   -- usage, see RANGE_MODES
-			castTime = Me.TRAIT_CAST_TIME_MODES[1];				-- cast time, see CAST_TIME_MODES
-			cooldown = Me.TRAIT_COOLDOWN_MODES[1];				-- cooldown time, see COOLDOWN_MODES
-			desc   = "Type a description for your trait here."; -- trait description
-			approved = false;									-- trait approved
-			officers = {};										-- approved by
-			icon   = "Interface/Icons/inv_misc_questionmark";   -- trait icon texture path
-			effects = {};
-			traitIndex = nil;
+			name   = L["Trait "] .. numbers[i],                    -- name of trait
+			usage  = Me.TRAIT_USAGE_MODES[1],                   -- usage, see USAGE_MODES
+			range  = Me.TRAIT_RANGE_MODES[1],                   -- usage, see RANGE_MODES
+			castTime = Me.TRAIT_CAST_TIME_MODES[1],				-- cast time, see CAST_TIME_MODES
+			cooldown = Me.TRAIT_COOLDOWN_MODES[1],				-- cooldown time, see COOLDOWN_MODES
+			desc   = L["Type a description for your trait here."], -- trait description
+			approved = false,									-- trait approved
+			officers = {},										-- approved by
+			icon   = "Interface/Icons/inv_misc_questionmark",   -- trait icon texture path
+			effects = {},
+			traitIndex = nil,
 		}
 		
 		DB_DEFAULTS.char.traitSerials[i] = 1 -- used to optimize out duplicate requests
 	end
 	if Me.PermittedUse() then
-		DB_DEFAULTS.profile.traits[5].name = "Equipment Slot";
+		DB_DEFAULTS.profile.traits[5].name = L["Equipment Slot"];
 	end
 end
 

@@ -19,9 +19,45 @@ L["Set maximum %s value:"] = "Establecer valor máximo de %s:"
 L["1 Use"] = "1 Uso"
 L["2 Uses"] = "2 Usos"
 L["3 Uses"] = "3 Usos"
+
+L["1 Mana"] = "1 Maná"
+L["2 Mana"] = "2 Maná"
+L["3 Mana"] = "3 Maná"
+L["4 Mana"] = "4 Maná"
+L["5 Mana"] = "5 Maná"
+L["6 Mana"] = "6 Maná"
+L["7 Mana"] = "7 Maná"
+L["8 Mana"] = "8 Maná"
+L["9 Mana"] = "9 Maná"
+L["10 Mana"] = "10 Maná"
+
+L["1 Charge"] = "1 Carga"
+L["2 Charges"] = "2 Cargas"
+L["3 Charges"] = "3 Cargas"
+L["4 Charges"] = "4 Cargas"
+L["5 Charges"] = "5 Cargas"
+L["6 Charges"] = "6 Cargas"
+L["7 Charges"] = "7 Cargas"
+L["8 Charges"] = "8 Cargas"
+L["9 Charges"] = "9 Cargas"
+L["10 Charges"] = "10 Cargas"
+
 L["Passive"] = "Pasivo"
 L["(None)"] = "(Ninguno)"
 L["<Unknown Usage>"] = "<Uso desconocido>"
+
+-- ============================================================
+-- DiceMaster.lua — Default Traits
+-- ============================================================
+L["One"] = "Uno"
+L["Two"] = "Dos"
+L["Three"] = "Tres"
+L["Four"] = "Cuatro"
+L["Five"] = "Cinco"
+
+L["Trait "] = "Rasgo "       -- Nota: el espacio al final es importante
+L["Type a description for your trait here."] = "Escribe una descripción para tu rasgo aquí."
+L["Equipment Slot"] = "Ranura de Equipo"
 
 -- ============================================================
 -- DiceMaster.lua — Trait cast time (TRAIT_CAST_TIME)
