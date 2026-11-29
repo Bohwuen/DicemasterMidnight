@@ -385,7 +385,7 @@ end
 StaticPopupDialogs["DICEMASTER4_UNLEARNRECIPE"] = {
   text = "Are you sure you want to unlearn this recipe?",
   button1 = "Unlearn",
-  button2 = "CANCEL",
+  button2 = L["CANCEL"],
   OnShow = function( self, data )
 	local recipe = Me.Profile.recipes[ data ] or nil
 	if ( recipe ) then

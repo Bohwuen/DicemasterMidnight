@@ -131,8 +131,8 @@ setmetatable( Me.inspectData, {
 
 StaticPopupDialogs["DICEMASTER4_SETTARGETHEALTHVALUE"] = {
   text = "Set Health value:",
-  button1 = "ACCEPT",
-  button2 = "CANCEL",
+  button1 = L["ACCEPT"],
+  button2 = L["CANCEL"],
   OnShow = function (self, data)
     self.EditBox:SetText(Me.inspectData[Me.inspectName].health)
 	self.EditBox:HighlightText()
@@ -160,8 +160,8 @@ StaticPopupDialogs["DICEMASTER4_SETTARGETHEALTHVALUE"] = {
 
 StaticPopupDialogs["DICEMASTER4_SETTARGETHEALTHMAX"] = {
   text = "Set maximum Health value:",
-  button1 = "ACCEPT",
-  button2 = "CANCEL",
+  button1 = L["ACCEPT"],
+  button2 = L["CANCEL"],
   OnShow = function (self, data)
     self.EditBox:SetText(Me.inspectData[Me.inspectName].healthMax)
 	self.EditBox:HighlightText()
@@ -193,8 +193,8 @@ StaticPopupDialogs["DICEMASTER4_SETTARGETHEALTHMAX"] = {
 
 StaticPopupDialogs["DICEMASTER4_SETTARGETMANAVALUE"] = {
   text = "Set Health value:",
-  button1 = "ACCEPT",
-  button2 = "CANCEL",
+  button1 = L["ACCEPT"],
+  button2 = L["CANCEL"],
   OnShow = function (self, data)
     self.EditBox:SetText(Me.inspectData[Me.inspectName].mana)
 	self.EditBox:HighlightText()
@@ -221,8 +221,8 @@ StaticPopupDialogs["DICEMASTER4_SETTARGETMANAVALUE"] = {
 
 StaticPopupDialogs["DICEMASTER4_SETTARGETMANAMAX"] = {
   text = "Set maximum Mana value:",
-  button1 = "ACCEPT",
-  button2 = "CANCEL",
+  button1 = L["ACCEPT"],
+  button2 = L["CANCEL"],
   OnShow = function (self, data)
     self.EditBox:SetText(Me.inspectData[Me.inspectName].manaMax)
 	self.EditBox:HighlightText()

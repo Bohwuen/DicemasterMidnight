@@ -97,8 +97,8 @@ local TOOLTIP_DESC_SUBS = {
 
 StaticPopupDialogs["DICEMASTER4_SETHEALTHVALUE"] = {
   text = "Set Health value:",
-  button1 = "ACCEPT",
-  button2 = "CANCEL",
+  button1 = L["ACCEPT"],
+  button2 = L["CANCEL"],
   OnShow = function (self, data)
     self.EditBox:SetText(data.health)
 	self.EditBox:HighlightText()
@@ -131,8 +131,8 @@ StaticPopupDialogs["DICEMASTER4_SETHEALTHVALUE"] = {
 
 StaticPopupDialogs["DICEMASTER4_SETHEALTHMAX"] = {
   text = L["Set maximum Health value:"],
-  button1 = "ACCEPT",
-  button2 = "CANCEL",
+  button1 = L["ACCEPT"],
+  button2 = L["CANCEL"],
   OnShow = function (self, data)
     self.EditBox:SetText(data.healthMax)
 	self.EditBox:SetNumeric()
@@ -166,8 +166,8 @@ StaticPopupDialogs["DICEMASTER4_SETHEALTHMAX"] = {
 
 StaticPopupDialogs["DICEMASTER4_SETMANAVALUE"] = {
   text = L["Set Mana value:"],
-  button1 = "ACCEPT",
-  button2 = "CANCEL",
+  button1 = L["ACCEPT"],
+  button2 = L["CANCEL"],
   OnShow = function (self, data)
 	local manaType = Profile.manaType or "Mana";
 	if manaType == "RunicPower" then manaType = "Runic Power" end
@@ -197,8 +197,8 @@ StaticPopupDialogs["DICEMASTER4_SETMANAVALUE"] = {
 
 StaticPopupDialogs["DICEMASTER4_SETMANAMAX"] = {
   text = L["Set maximum Mana value:"],
-  button1 = "ACCEPT",
-  button2 = "CANCEL",
+  button1 = L["ACCEPT"],
+  button2 = L["CANCEL"],
   OnShow = function (self, data)
 	local manaType = Profile.manaType or "Mana";
 	if manaType == "RunicPower" then manaType = "Runic Power" end
@@ -477,17 +477,17 @@ end
 --              of their charges. Default=player's name
 --
 local TRAIT_USAGE = {
-	["USE1"] = "L["1 Use"]"; ["USE2"] = "L["2 Uses"]"; ["USE3"] = "L["3 Uses"]";
-	["PASSIVE"] = "L["Passive"]";
-	["MANA1"] = "L["1 Mana"]"; ["MANA2"] = "L["2 Mana"]"; ["MANA3"] = "L["3 Mana"]";
-	["MANA4"] = "L["4 Mana"]"; ["MANA5"] = "L["5 Mana"]"; ["MANA6"] = "L["6 Mana"]";
-	["MANA7"] = "L["7 Mana"]"; ["MANA8"] = "L["8 Mana"]"; ["MANA9"] = "L["9 Mana"]";
-	["MANA10"] = "L["10 Mana"]";
-	["CHARGE1"] = "L["1 Charge"]"; ["CHARGE2"] = "L["2 Charges"]"; ["CHARGE3"] = "L["3 Charges"]";
-	["CHARGE4"] = "L["4 Charges"]"; ["CHARGE5"] = "L["5 Charges"]"; ["CHARGE6"] = "L["6 Charges"]";
-	["CHARGE7"] = "L["7 Charges"]"; ["CHARGE8"] = "L["8 Charges"]"; ["CHARGE9"] = "L["9 Charges"]";
-	["CHARGE10"] = "L["10 Charges"]";
-	["NONE"] = "L["(None)"]"
+	["USE1"] = L["1 Use"]; ["USE2"] = L["2 Uses"]; ["USE3"] = L["3 Uses"];
+	["PASSIVE"] = L["Passive"];
+	["MANA1"] = L["1 Mana"]; ["MANA2"] = L["2 Mana"]; ["MANA3"] = L["3 Mana"];
+	["MANA4"] = L["4 Mana"]; ["MANA5"] = L["5 Mana"]; ["MANA6"] = L["6 Mana"];
+	["MANA7"] = L["7 Mana"]; ["MANA8"] = L["8 Mana"]; ["MANA9"] = L["9 Mana"];
+	["MANA10"] = L["10 Mana"];
+	["CHARGE1"] = L["1 Charge"]; ["CHARGE2"] = L["2 Charges"]; ["CHARGE3"] = L["3 Charges"];
+	["CHARGE4"] = L["4 Charges"]; ["CHARGE5"] = L["5 Charges"]; ["CHARGE6"] = L["6 Charges"];
+	["CHARGE7"] = L["7 Charges"]; ["CHARGE8"] = L["8 Charges"]; ["CHARGE9"] = L["9 Charges"];
+	["CHARGE10"] = L["10 Charges"];
+	["NONE"] = L["(None)"]
 }
 
 function Me.FormatUsage( usage, name )

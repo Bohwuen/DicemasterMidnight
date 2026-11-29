@@ -61,8 +61,8 @@ end
 
 StaticPopupDialogs["DICEMASTER4_CREATECOLLECTION"] = {
   text = "Enter a name for this collection:",
-  button1 = "ACCEPT",
-  button2 = "CANCEL",
+  button1 = L["ACCEPT"],
+  button2 = L["CANCEL"],
   OnShow = function(self, data)
     self.EditBox:SetText( "Collection 1" )
 	self.EditBox:HighlightText()
@@ -75,7 +75,7 @@ StaticPopupDialogs["DICEMASTER4_CREATECOLLECTION"] = {
 		data[text] = {};
 		Me.PrintMessage("|TInterface/AddOns/DiceMaster/Texture/logo:12|t New Collection \"|cFFFFFFFF"..text.."|r\" created.", "SYSTEM");
 	else
-		UIErrorsFrame:AddMessage( "Invalid name.", 1.0, 0.0, 0.0 );
+		UIErrorsFrame:AddMessage( L["Invalid name."], 1.0, 0.0, 0.0 );
 	end
   end,
   hasEditBox = true,
@@ -87,7 +87,7 @@ StaticPopupDialogs["DICEMASTER4_CREATECOLLECTION"] = {
 
 StaticPopupDialogs["DICEMASTER4_EDITCOLLECTION"] = {
   text = "Enter a new name for this collection:",
-  button1 = "ACCEPT",
+  button1 = L["ACCEPT"],
   button2 = "Borrar",
   button3 = "CANCEL",
   OnShow = function (self, data)
@@ -104,7 +104,7 @@ StaticPopupDialogs["DICEMASTER4_EDITCOLLECTION"] = {
 		collection[name] = nil;
 		Me.PrintMessage("|TInterface/AddOns/DiceMaster/Texture/logo:12|t Collection \"|cFFFFFFFF"..name.."|r\" renamed to \"|cFFFFFFFF"..text.."|r.\"", "SYSTEM");
 	else
-		UIErrorsFrame:AddMessage( "Invalid name.", 1.0, 0.0, 0.0 );
+		UIErrorsFrame:AddMessage( L["Invalid name."], 1.0, 0.0, 0.0 );
 	end
   end,
   OnCancel = function(self, data)
@@ -124,8 +124,8 @@ StaticPopupDialogs["DICEMASTER4_EDITCOLLECTION"] = {
 
 StaticPopupDialogs["DICEMASTER4_ADDMODELTOCOLLECTION"] = {
   text = "Enter the displayID for the model:",
-  button1 = "ACCEPT",
-  button2 = "CANCEL",
+  button1 = L["ACCEPT"],
+  button2 = L["CANCEL"],
   OnAccept = function(self, data)
     local text = tonumber(self.EditBox:GetText())
 	if text~= nil and (text <= Me.unitList) then

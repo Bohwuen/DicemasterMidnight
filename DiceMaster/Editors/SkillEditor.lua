@@ -8,6 +8,10 @@
 
 local Me      = DiceMaster4
 local Profile = Me.Profile
+local L       = LibStub("AceLocale-3.0"):GetLocale("DiceMaster", true)
+
+-- >>> PORT RETAIL — Exponemos L al XML para que no falle al buscar traducciones
+Me.L = L
 
 local function GetHeaderPositionByName( headerName )
 	for i = 1, #Me.Profile.skills do
@@ -19,7 +23,7 @@ local function GetHeaderPositionByName( headerName )
 end
 
 local function GetSkillHeaderName( skillGUID )
-	local headerName = "Miscellaneous";
+	local headerName = L["Miscellaneous"];
 	local possibleHeader;
 	for i = 1, #Me.Profile.skills do
 		if Me.Profile.skills[i].type == "header" then
@@ -101,9 +105,9 @@ end
 		
 
 StaticPopupDialogs["DICEMASTER4_CREATESKILLHEADER"] = {
-  text = "Skill Category Name:",
-  button1 = "ACCEPT",
-  button2 = "CANCEL",
+  text = L["Skill Category Name:"],
+  button1 = L["ACCEPT"],
+  button2 = L["CANCEL"],
   OnShow = function (self, data)
     self.EditBox:SetText( "" )
 	self.EditBox:SetFocus()
@@ -112,12 +116,12 @@ StaticPopupDialogs["DICEMASTER4_CREATESKILLHEADER"] = {
 	local data = self.EditBox:GetText()
 	
 	if not data or data == nil or data == "" or string.len(data) > 150 then
-		UIErrorsFrame:AddMessage( "Invalid name.", 1.0, 0.0, 0.0 );
+		UIErrorsFrame:AddMessage( L["Invalid name."], 1.0, 0.0, 0.0 );
 		return
 	end
 	
 	if GetHeaderPositionByName( data ) then
-		UIErrorsFrame:AddMessage( "A skill category with that name already exists.", 1.0, 0.0, 0.0 );
+		UIErrorsFrame:AddMessage( L["A skill category with that name already exists."], 1.0, 0.0, 0.0 );
 		return
 	end
 
@@ -132,7 +136,7 @@ StaticPopupDialogs["DICEMASTER4_CREATESKILLHEADER"] = {
 	Me.SkillFrame_UpdateSkills()
 	
 	UIDropDownMenu_SetSelectedValue(DiceMasterSkillEditor.SkillType, data, false)
-	UIDropDownMenu_SetText( DiceMasterSkillEditor.SkillType, "|cFFFFD100Skill Category:|r " .. data )
+	UIDropDownMenu_SetText( DiceMasterSkillEditor.SkillType, "|cFFFFD100" .. L["Skill Category:"] .. "|r " .. data )
   end,
   hasEditBox = true,
   timeout = 0,
@@ -145,7 +149,7 @@ local SkillEditorModifiers = {};
 
 function Me.SkillEditorType_OnClick(self, arg1, arg2, checked)
 	UIDropDownMenu_SetSelectedValue(DiceMasterSkillEditor.SkillType, arg1, false)
-	UIDropDownMenu_SetText( DiceMasterSkillEditor.SkillType, "|cFFFFD100Skill Category:|r " .. arg1 )
+	UIDropDownMenu_SetText( DiceMasterSkillEditor.SkillType, "|cFFFFD100" .. L["Skill Category:"] .. "|r " .. arg1 )
 end
 
 function Me.SkillEditorType_OnLoad(frame, level, menuList)
@@ -159,7 +163,7 @@ function Me.SkillEditorType_OnLoad(frame, level, menuList)
 	local info = UIDropDownMenu_CreateInfo()
 	info.isNotRadio = true;
 	info.notCheckable = true;
-	info.text = "Skill Categories";
+	info.text = L["Skill Categories"];
 	info.isTitle = true;
 	UIDropDownMenu_AddButton(info, level);
 	for i = 1, #skillsList do	
@@ -174,7 +178,7 @@ function Me.SkillEditorType_OnLoad(frame, level, menuList)
 		info.func = Me.SkillEditorType_OnClick;
 		UIDropDownMenu_AddButton(info, level);
 	end
-	info.text = "|cFF00FF00Create New...|r";
+	info.text = "|cFF00FF00" .. L["Create New..."] .. "|r";
 	info.arg1 = 0;
 	info.value = 0;
 	info.notCheckable = true;
@@ -202,9 +206,9 @@ function Me.SkillEditorModifiers_OnClick(self, arg1, arg2, checked)
 		tinsert( SkillEditorModifiers, arg1 )
 	end
 	
-	local modifiersList = "(Ninguno)";
+	local modifiersList = L["(None)"];
 	for i = 1, #SkillEditorModifiers do
-		if modifiersList == "(Ninguno)" then
+		if modifiersList == L["(None)"] then
 			modifiersList = GetSkillNameFromGUID( SkillEditorModifiers[i] );
 		else
 			modifiersList = modifiersList .. ", ".. GetSkillNameFromGUID( SkillEditorModifiers[i] );
@@ -212,7 +216,7 @@ function Me.SkillEditorModifiers_OnClick(self, arg1, arg2, checked)
 	end
 	-- >>> PORT 5.2.1 — parentKey real es 'skillModifiers' (minúscula).
 	if DiceMasterSkillEditor.skillModifiers then
-		UIDropDownMenu_SetText( DiceMasterSkillEditor.skillModifiers, "|cFFFFD100Skill Modifiers:|r " .. modifiersList )
+		UIDropDownMenu_SetText( DiceMasterSkillEditor.skillModifiers, "|cFFFFD100" .. L["Skill Modifiers:"] .. "|r " .. modifiersList )
 	end
 	-- <<< PORT 5.2.1
 end
@@ -229,15 +233,15 @@ function Me.SkillEditorModifiers_OnLoad(frame, level, menuList)
 			lastCategory = Me.Profile.skills[i].name;
 		else
 			if not ( lastCategory ) then
-				skillList[ "Miscellaneous" ] = {}
-				lastCategory = "Miscellaneous";
+				skillList[ L["Miscellaneous"] ] = {}
+				lastCategory = L["Miscellaneous"];
 			end
 			tinsert( skillList[ lastCategory ], Me.Profile.skills[i] )
 		end
 	end
 	
 	if level == 1 then
-		info.text = "Skills";
+		info.text = L["Skills"];
 		info.isTitle = true;
 		info.notClickable = true;
 		info.notCheckable = true;
@@ -263,7 +267,7 @@ function Me.SkillEditorModifiers_OnLoad(frame, level, menuList)
 			info.tooltipTitle = skillList[menuList][i].name;
 			info.tooltipText = skillList[menuList][i].desc or "";
 			if skillList[menuList][i].skillModifiers then
-				info.tooltipText = info.tooltipText .. "|n|cFF707070(Modified by "..GetModifiersListFromSkillGUID( info.arg1 )..")|r";
+				info.tooltipText = info.tooltipText .. "|n|cFF707070(" .. L["Modified by"] .. " "..GetModifiersListFromSkillGUID( info.arg1 )..")|r";
 			end
 			info.tooltipOnButton = true;
 			info.checked = false;
@@ -287,12 +291,12 @@ function Me.SkillEditor_CreateSkill()
 	local name = DiceMasterSkillEditor.Name:GetText();
 	local icon = DiceMasterSkillEditorIconButton.icon:GetTexture();
 	local description = DiceMasterSkillEditor.Desc.EditBox:GetText();
-	local skillType = UIDropDownMenu_GetSelectedValue( DiceMasterSkillEditor.SkillType ) or "Miscellaneous";
+	local skillType = UIDropDownMenu_GetSelectedValue( DiceMasterSkillEditor.SkillType ) or L["Miscellaneous"];
 	local maxRank = tonumber( DiceMasterSkillEditor.MaxRank:GetText() ) or 0;
 	local canEdit = DiceMasterSkillEditor.Editable:GetChecked();
 
 	if not name or name == "" then
-		UIErrorsFrame:AddMessage( "Invalid name: too short.", 1.0, 0.0, 0.0 );
+		UIErrorsFrame:AddMessage( L["Invalid name: too short."], 1.0, 0.0, 0.0 );
 		return
 	end
 	
@@ -303,7 +307,7 @@ function Me.SkillEditor_CreateSkill()
 	-- Search for duplicates
 	for i = 1, #Me.Profile.skills do
 		if Me.Profile.skills[i].type ~= "header" and Me.Profile.skills[i].name and Me.Profile.skills[i].name == name then
-			UIErrorsFrame:AddMessage( "A skill with that name already exists.", 1.0, 0.0, 0.0 );
+			UIErrorsFrame:AddMessage( L["A skill with that name already exists."], 1.0, 0.0, 0.0 );
 			return
 		end
 	end
@@ -330,7 +334,7 @@ function Me.SkillEditor_CreateSkill()
 	end
 
 	local header = {
-		name = "Miscellaneous";
+		name = L["Miscellaneous"];
 		type = "header";
 		author = UnitName("player");
 	}
@@ -342,7 +346,7 @@ function Me.SkillEditor_CreateSkill()
 		tinsert( Me.Profile.skills, skill )
 	end
 	
-	Me.PrintMessage( "|cFF8080ffYou have gained the "..name.." skill.|r", "SYSTEM" )
+	Me.PrintMessage( "|cFF8080ff" .. L["You have gained the %s skill."]:format(name) .. "|r", "SYSTEM" )
 	
 	Me.SkillFrame_UpdateSkills()
 	Me.SkillEditor_Close()
@@ -362,12 +366,16 @@ end
 function Me.SkillEditor_ClearAllFields()
 	local editor = DiceMasterSkillEditor
 	
-	editor.headerText:SetText("Create Skill");
+	editor.headerText:SetText(L["Create Skill"]);
 	DiceMasterSkillEditorIconButton:SetTexture("Interface/Icons/inv_misc_questionmark")
 	editor.Name:SetText( "" )
 	editor.Desc.EditBox:SetText( "" )
-	UIDropDownMenu_SetText( editor.SkillType, "|cFFFFD100Skill Category:|r Miscellaneous" )
-	UIDropDownMenu_SetText( editor.skillModifiers, "|cFFFFD100Skill Modifiers:|r (Ninguno)" )
+	
+	-- >>> PORT RETAIL — Forzamos la actualización del texto gris de la caja
+	InputScrollFrame_SetInstructions(editor.Desc, L["A description of this skill."])
+
+	UIDropDownMenu_SetText( editor.SkillType, "|cFFFFD100" .. L["Skill Category:"] .. "|r " .. L["Miscellaneous"] )
+	UIDropDownMenu_SetText( editor.skillModifiers, "|cFFFFD100" .. L["Skill Modifiers:"] .. "|r " .. L["(None)"] )
 	SkillEditorModifiers = {};
 	editor.MaxRank:SetText( 100 )
 	editor.Editable:SetChecked( false );
@@ -380,7 +388,7 @@ function Me.SkillEditor_ClearAllFields()
 	for i = 1, #Me.Profile.skills do
 		if Me.Profile.skills[i].type == "header" then
 			UIDropDownMenu_SetSelectedValue(DiceMasterSkillEditor.SkillType, Me.Profile.skills[i].name, false)
-			UIDropDownMenu_SetText( DiceMasterSkillEditor.SkillType, "|cFFFFD100Skill Category:|r " .. Me.Profile.skills[i].name )
+			UIDropDownMenu_SetText( DiceMasterSkillEditor.SkillType, "|cFFFFD100" .. L["Skill Category:"] .. "|r " .. Me.Profile.skills[i].name )
 			break;
 		end
 	end
@@ -406,30 +414,34 @@ function Me.SkillEditor_Edit()
 	local skill = Profile.skills[DiceMasterSkillFrame.statusBarClickedPosition];
 
 	if not ( skill.author == UnitName("player") or skill.canEdit ) then
-		UIErrorsFrame:AddMessage( "You can't do that.", 1.0, 0.0, 0.0 );
+		UIErrorsFrame:AddMessage( L["You can't do that."], 1.0, 0.0, 0.0 );
 		return
 	end
 	
-	editor.headerText:SetText("Edit Skill");
+	editor.headerText:SetText(L["Edit Skill"]);
 	DiceMasterSkillEditorIconButton:SetTexture(skill.icon or "Interface/Icons/inv_misc_questionmark")
 	editor.Name:SetText( skill.name or "" )
 	editor.Desc.EditBox:SetText( skill.desc or "" )
 
+	-- >>> PORT RETAIL
+	InputScrollFrame_SetInstructions(editor.Desc, L["A description of this skill."])
+
 	local header = GetSkillHeaderName( skill.guid )
 	UIDropDownMenu_SetSelectedValue( editor.SkillType, header, false)
-	UIDropDownMenu_SetText( editor.SkillType, "|cFFFFD100Skill Category:|r " .. header )
+	UIDropDownMenu_SetText( editor.SkillType, "|cFFFFD100" .. L["Skill Category:"] .. "|r " .. header )
 
-	local modifiersList = "(Ninguno)";
+	local modifiersList = L["(None)"];
 	if skill.skillModifiers then
 		for i = 1, #skill.skillModifiers do
-			if modifiersList == "(Ninguno)" then
+			-- >>> PORT RETAIL — Corregido "(Ninguno)" hardcodeado
+			if modifiersList == L["(None)"] then
 				modifiersList = GetSkillNameFromGUID( skill.skillModifiers[i] );
 			else
 				modifiersList = modifiersList .. ", ".. GetSkillNameFromGUID( skill.skillModifiers[i] );
 			end
 		end
 	end
-	UIDropDownMenu_SetText( editor.skillModifiers, "|cFFFFD100Skill Modifiers:|r " .. modifiersList )
+	UIDropDownMenu_SetText( editor.skillModifiers, "|cFFFFD100" .. L["Skill Modifiers:"] .. "|r " .. modifiersList )
 	SkillEditorModifiers = skill.skillModifiers;
 
 	editor.MaxRank:SetText( skill.maxRank or 100 )
@@ -461,12 +473,12 @@ function Me.SkillEditor_SaveEdits()
 	local name = editor.Name:GetText();
 	local icon = DiceMasterSkillEditorIconButton.icon:GetTexture();
 	local description = editor.Desc.EditBox:GetText();
-	local skillType = UIDropDownMenu_GetSelectedValue( editor.SkillType ) or "Miscellaneous";
+	local skillType = UIDropDownMenu_GetSelectedValue( editor.SkillType ) or L["Miscellaneous"];
 	local maxRank = tonumber( editor.MaxRank:GetText() ) or 0;
 	local canEdit = editor.Editable:GetChecked();
 
 	if not name or name == "" then
-		UIErrorsFrame:AddMessage( "Invalid name: too short.", 1.0, 0.0, 0.0 );
+		UIErrorsFrame:AddMessage( L["Invalid name: too short."], 1.0, 0.0, 0.0 );
 		return
 	end
 	
@@ -483,8 +495,6 @@ function Me.SkillEditor_SaveEdits()
 	skill.canEdit = canEdit;
 
 	-- >>> PORT 5.2.1 — clamp correcto: el rank nunca debe superar maxRank.
-	-- El código anterior (if skill.maxRank > skill.rank then skill.rank = skill.maxRank end)
-	-- subía el rank al máximo cada vez que se guardaba. Corregido.
 	if skill.rank and skill.maxRank and skill.rank > skill.maxRank then
 		skill.rank = skill.maxRank
 	end
@@ -549,8 +559,8 @@ local function BuildSkillsList()
 			lastCategory = Me.Profile.skills[i].name;
 		elseif Me.Profile.skills[i].author and Me.Profile.skills[i].author == UnitName("player") then
 			if not ( lastCategory ) then
-				skillsList[ "Miscellaneous" ] = {}
-				lastCategory = "Miscellaneous";
+				skillsList[ L["Miscellaneous"] ] = {}
+				lastCategory = L["Miscellaneous"];
 			end
 			tinsert( skillsList[ lastCategory ], Me.Profile.skills[i] )
 		end
@@ -569,7 +579,7 @@ function Me.LearnSkillEditorSkill_OnLoad(frame, level, menuList)
 	local skillsList = BuildSkillsList()
 	
 	if level == 1 then
-		info.text = "|cFFffd100Skills"
+		info.text = "|cFFffd100" .. L["Skills"]
 		info.notClickable = true;
 		info.notCheckable = true;
 		UIDropDownMenu_AddButton(info)
@@ -620,7 +630,7 @@ function Me.LearnSkillEditor_Refresh( effectIndex )
 		DiceMasterLearnSkillEditor.Rank:SetText( effect.rank )
 		return
 	end
-	UIDropDownMenu_SetText( DiceMasterLearnSkillEditor.SkillName, "(Ninguno)" )
+	UIDropDownMenu_SetText( DiceMasterLearnSkillEditor.SkillName, L["(None)"] )
 	DiceMasterLearnSkillEditor.Rank:SetText( 0 )
 end
 
@@ -632,10 +642,10 @@ function Me.LearnSkillEditor_LearnSkill( data )
 	-- Search for duplicates
 	for i = 1, #Me.Profile.skills do
 		if Me.Profile.skills[i].guid and Me.Profile.skills[i].guid == data.guid then
-			UIErrorsFrame:AddMessage( "Already Known", 1.0, 0.0, 0.0 );
+			UIErrorsFrame:AddMessage( L["Already Known"], 1.0, 0.0, 0.0 );
 			return
 		elseif Me.Profile.skills[i].type ~= "header" and Me.Profile.skills[i].name and Me.Profile.skills[i].name == data.name then
-			UIErrorsFrame:AddMessage( "Already Known", 1.0, 0.0, 0.0 );
+			UIErrorsFrame:AddMessage( L["Already Known"], 1.0, 0.0, 0.0 );
 			return
 		end
 	end
@@ -659,7 +669,7 @@ function Me.LearnSkillEditor_LearnSkill( data )
 	}
 
 	local header = {
-		name = "Miscellaneous";
+		name = L["Miscellaneous"];
 		type = "header";
 		author = data.author;
 	}
@@ -671,7 +681,7 @@ function Me.LearnSkillEditor_LearnSkill( data )
 		tinsert( Me.Profile.skills, skill )
 	end
 	
-	Me.PrintMessage( "|cFF8080ffYou have gained the "..data.name.." skill.|r", "SYSTEM" )
+	Me.PrintMessage( "|cFF8080ff" .. L["You have gained the %s skill."]:format(data.name) .. "|r", "SYSTEM" )
 	
 	Me.SkillFrame_UpdateSkills()
 end
@@ -689,7 +699,7 @@ function Me.LearnSkillEditor_SaveEdits()
 	end
 	
 	if not skill or not skill.name or not skill.guid or not skill.rank or not skill.author then
-		UIErrorsFrame:AddMessage( "You must select a valid skill.", 1.0, 0.0, 0.0 );
+		UIErrorsFrame:AddMessage( L["You must select a valid skill."], 1.0, 0.0, 0.0 );
 		return
 	end
 	
@@ -728,7 +738,7 @@ function Me.LearnSkillEditor_Save()
 	end
 	
 	if not skill or not skill.name or not skill.guid or not skill.rank or not skill.author then
-		UIErrorsFrame:AddMessage( "You must select a valid skill.", 1.0, 0.0, 0.0 );
+		UIErrorsFrame:AddMessage( L["You must select a valid skill."], 1.0, 0.0, 0.0 );
 		return
 	end
 	

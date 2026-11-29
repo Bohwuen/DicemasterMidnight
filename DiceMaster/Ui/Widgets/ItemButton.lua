@@ -232,7 +232,7 @@ StaticPopupDialogs["DICEMASTER4_DESTROYCUSTOMITEM"] = {
 StaticPopupDialogs["DICEMASTER4_CUSTOMITEMBINDONUSE"] = {
   text = "Using this item will bind it to you.",
   button1 = "Okay",
-  button2 = "CANCEL",
+  button2 = L["CANCEL"],
   OnAccept = function ( self, data )
 	if not data or not data.itemIndex then
 		return
@@ -273,7 +273,7 @@ StaticPopupDialogs["DICEMASTER4_CUSTOMITEMBINDONUSE"] = {
 StaticPopupDialogs["DICEMASTER4_CUSTOMITEMREQUIRESDMAPPROVAL"] = {
   text = "Using this item requires permission from the Dungeon Master.|n|nWould you like to request permission?",
   button1 = "Request",
-  button2 = "CANCEL",
+  button2 = L["CANCEL"],
   OnAccept = function ( self, data )
 	if not data or not data.itemIndex then
 		return
@@ -309,7 +309,7 @@ StaticPopupDialogs["DICEMASTER4_CUSTOMITEMREQUIRESDMAPPROVAL"] = {
 StaticPopupDialogs["DICEMASTER4_CAGEPETITEM"] = {
   text = "Put this pet in a cage?",
   button1 = "Request",
-  button2 = "CANCEL",
+  button2 = L["CANCEL"],
   OnAccept = function ( self, data )
 	local item = Me.Profile.pet.item
 	if not item then

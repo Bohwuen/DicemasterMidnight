@@ -15,8 +15,8 @@ local Profile = Me.Profile
 
 StaticPopupDialogs["DICEMASTER4_EDITBOOKTITLE"] = {
   text = "Book Title:",
-  button1 = "ACCEPT",
-  button2 = "CANCEL",
+  button1 = L["ACCEPT"],
+  button2 = L["CANCEL"],
   OnShow = function (self, data)
     self.EditBox:SetText( data )
 	self.EditBox:HighlightText()
@@ -40,8 +40,8 @@ StaticPopupDialogs["DICEMASTER4_EDITBOOKTITLE"] = {
 
 StaticPopupDialogs["DICEMASTER4_DELETEBOOKPAGE"] = {
   text = "Are you sure you want to delete this page?",
-  button1 = "ACCEPT",
-  button2 = "CANCEL",
+  button1 = L["ACCEPT"],
+  button2 = L["CANCEL"],
   OnAccept = function (self, data)
 	tremove( DiceMasterBookFrame.bookData.pages, DiceMasterBookFrame.currentPage )
 	DiceMasterBookFrame.currentPage = 1

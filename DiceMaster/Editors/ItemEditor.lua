@@ -1016,8 +1016,8 @@ end
 
 StaticPopupDialogs["DICEMASTER4_DESTROYCUSTOMCURRENCY"] = {
   text = "Do you want to delete this currency?",
-  button1 = "ACCEPT",
-  button2 = "CANCEL",
+  button1 = L["ACCEPT"],
+  button2 = L["CANCEL"],
   showAlert = true,
   OnShow = function( self, data )
 	local currency = Me.Profile.currency[ data ].name

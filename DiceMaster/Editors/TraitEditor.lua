@@ -45,8 +45,8 @@ StaticPopupDialogs["DICEMASTER4_REMOVESHOPITEM"] = {
 
 StaticPopupDialogs["DICEMASTER4_RESTOCKSHOPITEM"] = {
   text = L["Amount to restock:"],
-  button1 = "ACCEPT",
-  button2 = "CANCEL",
+  button1 = L["ACCEPT"],
+  button2 = L["CANCEL"],
   OnShow = function (self, data)
 	local item = Profile.shop[ data ]
 	if not item or not item.numAvailable or item.numAvailable > 0 then
@@ -104,7 +104,7 @@ StaticPopupDialogs["DICEMASTER4_EXPORT"] = {
 StaticPopupDialogs["DICEMASTER4_IMPORTTRAIT"] = {
   text = L["Paste an import code into the field below and select 'Import' to import the trait.|n|nThis will overwrite your currently selected trait!"],
   button1 = L["Import"],
-  button2 = "CANCEL",
+  button2 = L["CANCEL"],
   OnShow = function (self, data)
     self.EditBox:SetText( "" )
 	self.EditBox:SetFocus()
@@ -141,8 +141,8 @@ StaticPopupDialogs["DICEMASTER4_IMPORTTRAIT"] = {
 StaticPopupDialogs["DICEMASTER4_IMPORTITEM"] = {
   text = L["Paste an import code into the field below and select 'Import' to import the item."],
   button1 = L["Import"],
-  button2 = "CANCEL",
-  button2 = "CANCEL",
+  button2 = L["CANCEL"],
+  button2 = L["CANCEL"],
   OnShow = function (self, data)
     self.EditBox:SetText( "" )
 	self.EditBox:SetFocus()
@@ -207,7 +207,7 @@ StaticPopupDialogs["DICEMASTER4_DELETETRAIT"] = {
 StaticPopupDialogs["DICEMASTER4_UNLEARNSKILL"] = {
   text = L["Do you want to unlearn %s, and lose all proficiency in this skill?"],
   button1 = L["Unlearn"],
-  button2 = "CANCEL",
+  button2 = L["CANCEL"],
   OnAccept = function (self, data)
 	if not ( Me.Profile.skills[data] ) then
 		return

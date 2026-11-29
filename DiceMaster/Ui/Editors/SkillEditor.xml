@@ -31,6 +31,20 @@
       </OnLoad>
 	  <OnShow>
 		DiceMaster4.SkillEditor_ClearAllFields()
+		if DiceMaster4.L then
+			if self.Name and self.Name.Title then
+				self.Name.Title:SetText(DiceMaster4.L["Skill Name"])
+			end
+			if self.Desc and self.Desc.Title then
+				self.Desc.Title:SetText(DiceMaster4.L["Description"])
+			end
+			if self.MaxRank and self.MaxRank.Title then
+				self.MaxRank.Title:SetText(DiceMaster4.L["Max Rank:"])
+			end
+			if self.Editable and self.Editable.Text then
+				self.Editable.Text:SetText("|cFFFFD100" .. DiceMaster4.L["Editable by Others"])
+			end
+		end
 	  </OnShow>
     </Scripts>
     <Frames>
@@ -42,9 +56,9 @@
 		</Anchors>
         <Scripts>
           <OnLoad>
-            
-            self:SetCustomTooltip( "|cFFFFD100Click to select an icon for this skill." )
-            
+            if DiceMaster4.L then
+                self:SetCustomTooltip( "|cFFFFD100" .. DiceMaster4.L["Click to select an icon for this skill."] )
+            end
           </OnLoad>
           <OnClick>
             PlaySound(54132)
@@ -60,7 +74,7 @@
 		</Anchors>
 		<Layers>
 			<Layer level="ARTWORK">
-		  <FontString name="$parentNameTitle" inherits="GameFontNormalLeft" justifyH="left" text="Skill Name">
+		  <FontString parentKey="Title" inherits="GameFontNormalLeft" justifyH="left" text="Skill Name">
 				<Size x="150" y="12"/>
 				<Anchors>
 				  <Anchor point="TOPLEFT" x="0" y="15"/> 
@@ -89,23 +103,28 @@
 		</Anchors>
 		<Layers>
 			<Layer level="ARTWORK">
-		  <FontString name="$parentDescTitle" inherits="GameFontNormalLeft" justifyH="left" text="Description">
-				<Size x="150" y="12"/>
-				<Anchors>
-				  <Anchor point="TOPLEFT" x="0" y="20"/> 
-				</Anchors>
-			</FontString>
+		<FontString parentKey="Title" inherits="GameFontNormalLeft" justifyH="left" text="Description">
+			<Size x="150" y="12"/>
+			<Anchors>
+				<Anchor point="TOPLEFT" x="0" y="20"/> 
+			</Anchors>
+		</FontString>
 		  </Layer>
 		</Layers>
 		<KeyValues>
 			<KeyValue key="maxLetters" value="200"/>
-			<KeyValue key="instructions" value="A description of this skill."/>
 			<KeyValue key="hideCharCount" value="false" type="boolean"/>
 		</KeyValues>
 		<Scripts>
 			<OnLoad>
 				InputScrollFrame_OnLoad(self);
 			</OnLoad>
+			<OnShow>
+				if DiceMaster4.L then
+					self.instructions = DiceMaster4.L["A description of this skill."]
+					InputScrollFrame_SetInstructions(self, self.instructions)
+				end
+			</OnShow>
 		</Scripts>
 		</ScrollFrame>
 		
@@ -146,7 +165,7 @@
 			</Anchors>
 			<Layers>
 				<Layer level="ARTWORK">
-				  <FontString name="$parentRankTitle" inherits="GameFontNormalLeft" justifyH="right" text="Max Rank:">
+				  <FontString parentKey="Title" inherits="GameFontNormalLeft" justifyH="right" text="Max Rank:">
 						<Anchors>
 						  <Anchor point="RIGHT" relativePoint="LEFT" x="-10" y="0"/> 
 						</Anchors>
@@ -154,11 +173,11 @@
 				</Layer>
 			</Layers>
 			<Scripts> 
-			  <OnLoad>
-				self:SetAutoFocus( false )
-				self:SetTextColor( 1, 1, 1 )
-				self:SetMaxLetters( 4 )
-			  </OnLoad>
+				<OnLoad>
+					self:SetAutoFocus( false )
+					self:SetTextColor( 1, 1, 1 )
+					self:SetMaxLetters( 4 )
+				</OnLoad>
 			  <OnEditFocusGained>
 				self.lastValue = tonumber(self:GetText()) or 0;
 			  </OnEditFocusGained>
@@ -185,8 +204,9 @@
 			
 			<Scripts>
 				<OnLoad>
-					_G[self:GetName().."Text"]:SetText("|cFFFFD100Editable by Others")
-					self.tooltip = "Toggles whether this skill can be edited by other players if imported or learned from an item."
+					if DiceMaster4.L then
+						self.tooltip = DiceMaster4.L["Toggles whether this skill can be edited by other players if imported or learned from an item."]
+					end
 				</OnLoad>
 			</Scripts>
 		</CheckButton>
@@ -200,6 +220,11 @@
 				<OnClick>
 					DiceMaster4.SkillEditor_Close()
 				</OnClick>
+				<OnLoad>
+					if DiceMaster4.L then
+						self:SetText(DiceMaster4.L["CANCEL"])
+					end
+				</OnLoad>
 			</Scripts>
 		</Button>
 		
@@ -212,6 +237,11 @@
 				<OnClick>
 					DiceMaster4.SkillEditor_CreateSkill()
 				</OnClick>
+				<OnLoad>
+					if DiceMaster4.L then
+						self:SetText(DiceMaster4.L["Save"])
+					end
+				</OnLoad>
 			</Scripts>
 		</Button>
 
@@ -233,7 +263,7 @@
 					<Anchor point="BOTTOM" relativePoint="TOP" x="0" y="-16" />
 				</Anchors>
 			</Texture>
-			<FontString inherits="GameFontNormal" justifyH="center" text="Learn Skill">
+			<FontString name="$parentHeaderText" inherits="GameFontNormal" justifyH="center" text="Learn Skill">
 				<Anchors>
 				  <Anchor point="TOP" x="0" y="-12"/> 
 				</Anchors>
@@ -247,9 +277,15 @@
 			self.NineSlice:SetFrameLevel(1)
 		end
       </OnLoad>
-	  <OnShow>
-		DiceMaster4.LearnSkillEditor_Refresh()
-	  </OnShow>
+		<OnShow>
+			DiceMaster4.LearnSkillEditor_Refresh()
+			if DiceMaster4.L and _G["DiceMasterLearnSkillEditorHeaderText"] then
+				_G["DiceMasterLearnSkillEditorHeaderText"]:SetText(DiceMaster4.L["Learn Skill"])
+			end
+			if DiceMaster4.L and _G["DiceMasterLearnSkillEditorRankTitle"] then
+				_G["DiceMasterLearnSkillEditorRankTitle"]:SetText(DiceMaster4.L["Rank:"])
+			end
+		</OnShow>
     </Scripts>
     <Frames>
       
@@ -268,11 +304,17 @@
 				</Layer>
 			</Layers>
 			<Scripts>
-			  <OnShow>
+				<OnShow>
 				UIDropDownMenu_Initialize( self, DiceMaster4.LearnSkillEditorSkill_OnLoad )
-				UIDropDownMenu_SetText(self, "(Ninguno)")
+				if DiceMaster4.L then
+					UIDropDownMenu_SetText(self, DiceMaster4.L["(None)"])
+				end
 				UIDropDownMenu_SetWidth(self, 150, 5)
-			  </OnShow>
+				if DiceMaster4.L then
+					local title = _G[self:GetName().."SkillTypeTitle"]
+					if title then title:SetText(DiceMaster4.L["Skills:"]) end
+				end
+				</OnShow>
 			</Scripts>
 	    </Button>
 		
@@ -291,11 +333,11 @@
 				</Layer>
 			</Layers>
 			<Scripts> 
-			  <OnLoad>
-				self:SetAutoFocus( false )
-				self:SetTextColor( 1, 1, 1 )
-				self:SetMaxLetters( 3 )
-			  </OnLoad>
+				<OnLoad>
+					self:SetAutoFocus( false )
+					self:SetTextColor( 1, 1, 1 )
+					self:SetMaxLetters( 3 )
+				</OnLoad>
 			  <OnEditFocusGained>
 				self.lastValue = tonumber(self:GetText()) or 1;
 			  </OnEditFocusGained>
@@ -324,6 +366,11 @@
 				<OnClick>
 					DiceMaster4.LearnSkillEditor_Close()
 				</OnClick>
+				<OnLoad>
+					if DiceMaster4.L then
+						self:SetText(DiceMaster4.L["CANCEL"])
+					end
+				</OnLoad>
 			</Scripts>
 		</Button>
 		
@@ -336,6 +383,11 @@
 				<OnClick>
 					DiceMaster4.LearnSkillEditor_Save()
 				</OnClick>
+				<OnLoad>
+					if DiceMaster4.L then
+						self:SetText(DiceMaster4.L["Save"])
+					end
+				</OnLoad>
 			</Scripts>
 		</Button>
 

@@ -636,8 +636,8 @@ StaticPopupDialogs["DICEMASTER4_CLEARNOTES"] = {
 
 StaticPopupDialogs["DICEMASTER4_GRANTEXPERIENCE"] = {
   text = L["Experience Amount:"],
-  button1 = "ACCEPT",
-  button2 = "CANCEL",
+  button1 = L["ACCEPT"],
+  button2 = L["CANCEL"],
   OnShow = function (self, data)
     self.EditBox:SetText("10")
 	self.EditBox:HighlightText()
@@ -670,8 +670,8 @@ StaticPopupDialogs["DICEMASTER4_GRANTEXPERIENCE"] = {
 
 StaticPopupDialogs["DICEMASTER4_GRANTLEVEL"] = {
   text = L["Level Amount:"],
-  button1 = "ACCEPT",
-  button2 = "CANCEL",
+  button1 = L["ACCEPT"],
+  button2 = L["CANCEL"],
   OnShow = function (self, data)
     self.EditBox:SetText("1")
 	self.EditBox:HighlightText()
