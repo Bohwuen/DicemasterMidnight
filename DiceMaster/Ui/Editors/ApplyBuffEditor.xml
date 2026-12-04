@@ -287,12 +287,15 @@
 			</Scripts>
 		</CheckButton>
 		
-		<Button name="$parentDeleteButton" inherits="UIPanelButtonTemplate" text="Borrar">
+		<Button name="$parentDeleteButton" inherits="UIPanelButtonTemplate">
 			<Size x="85" y="22"/>
 			<Anchors>
 				<Anchor point="BOTTOMLEFT" x="6" y="4"/>
 			</Anchors>
 			<Scripts>
+				<OnLoad>
+					self:SetText(L["Delete"])
+				</OnLoad>
 				<OnClick>
 					DiceMaster4.BuffEditor_DeleteBuff()
 				</OnClick>

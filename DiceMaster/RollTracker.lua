@@ -1052,7 +1052,7 @@ function Me.DiceMasterRollFrame_Update()
 		DiceMasterRollTrackerTotals:SetText(L["No Recent Rolls"])
 	end
 	
-	if DiceMasterRollTracker.selected then
+	if DiceMasterRollTracker.selected and Me.SavedRolls[DiceMasterRollTracker.selected] then
 		DiceMasterRollTracker.selectedName = Me.SavedRolls[DiceMasterRollTracker.selected].name;
 	end
 	
@@ -1061,68 +1061,84 @@ function Me.DiceMasterRollFrame_Update()
 	for i=1,17,1 do
 		rollIndex = rollOffset + i;
 		local button = _G["DiceMasterRollTrackerButton"..i];
-		button.rollIndex = rollIndex
-		local info = Me.SavedRolls[rollIndex];
-		if ( info ) then
-			name = info.name;
-			roll = info.roll;
-			rollType = info.rollType;
-			time = info.time;
-			timestamp = info.timestamp;
-			target = info.target;			
-		end
-		local buttonText = _G["DiceMasterRollTrackerButton"..i.."Name"];
-		buttonText:SetText(name)
-		-- >>> PORT 5.2.1 — UnitClass no funciona cross-realm; usar GUID
-		local classFile = nil
-		if name then
-			local guid = UnitGUID(name)
-			if guid then
-				local _, engClass = GetPlayerInfoByGUID(guid)
-				classFile = engClass
+		if button then
+			button.rollIndex = rollIndex
+			local info = Me.SavedRolls[rollIndex];
+
+			if info then
+				name = info.name
+				roll = info.roll
+				rollType = info.rollType
+				time = info.time
+				timestamp = info.timestamp
+				target = info.target
+			else
+				name, roll, rollType, time, timestamp, target = nil, nil, nil, nil, nil, nil
+			end
+
+			local nameText = _G["DiceMasterRollTrackerButton"..i.."Name"]
+			if nameText then
+				nameText:SetText(name or "")
+				nameText:SetTextColor(1, 1, 1)
+				nameText:SetDrawLayer("OVERLAY")
+				nameText:SetAlpha(1)
+			end
+
+			local rollText = _G["DiceMasterRollTrackerButton"..i.."Roll"]
+			if rollText then
+				if info and info.dice then
+					rollText:SetText((roll or "--") .. " (" .. info.dice .. ")")
+				else
+					rollText:SetText(roll or "--")
+				end
+				rollText:SetTextColor(Me.ColourRolls(roll))
+				rollText:SetDrawLayer("OVERLAY")
+				rollText:SetAlpha(1)
+			end
+
+			local typeText = _G["DiceMasterRollTrackerButton"..i.."RollType"]
+			if typeText then
+				if rollType == 0 or not rollType or rollType == "--" then
+					typeText:SetText("--")
+				else
+					typeText:SetText(rollType)
+				end
+				typeText:SetDrawLayer("OVERLAY")
+				typeText:SetAlpha(1)
+			end
+
+			local timeText = _G["DiceMasterRollTrackerButton"..i.."Timestamp"]
+			if timeText then
+				timeText:SetText(Me.Format_TimeStamp(timestamp) or "")
+				timeText:SetDrawLayer("OVERLAY")
+				timeText:SetAlpha(1)
+			end
+
+			local targetText = _G["DiceMasterRollTrackerButton"..i.."Target"]
+			if targetText then
+				if target == 0 or not target then
+					targetText:SetText("")
+				else
+					targetText:SetText("|TInterface/TARGETINGFRAME/UI-RaidTargetingIcon_"..target..":16|t")
+				end
+				targetText:SetDrawLayer("OVERLAY")
+				targetText:SetAlpha(1)
+			end
+
+			if DiceMasterRollTracker.selected == rollIndex then
+				button:LockHighlight()
+			elseif DiceMasterRollFrame.DetailFrame:IsShown() and DiceMasterRollTracker.selectedName == name then
+				button:LockHighlight()
+			else
+				button:UnlockHighlight()
+			end
+
+			if rollIndex > #Me.SavedRolls then
+				button:Hide()
+			else
+				button:Show()
 			end
 		end
-		if name and classFile and RAID_CLASS_COLORS[classFile] then
-			buttonText:SetText("|TInterface/Icons/ClassIcon_"..classFile..":16|t "..name)
-			buttonText:SetTextColor(RAID_CLASS_COLORS[classFile].r, RAID_CLASS_COLORS[classFile].g, RAID_CLASS_COLORS[classFile].b)
-		elseif name and UnitIsPlayer(name) and not UnitIsConnected(name) then
-			buttonText:SetTextColor(0.5, 0.5, 0.5)
-		else
-			-- It's probably a Unit Frame.
-			buttonText:SetTextColor( 1, 1, 1 )
-		end		local buttonText = _G["DiceMasterRollTrackerButton"..i.."Roll"];
-		buttonText:SetText(roll or "--")
-		buttonText:SetTextColor(Me.ColourRolls( roll ))
-		local buttonText = _G["DiceMasterRollTrackerButton"..i.."RollType"];
-		if rollType == 0 or not rollType then
-			buttonText:SetText("--")
-		else
-			buttonText:SetText(rollType)
-		end
-		local buttonText = _G["DiceMasterRollTrackerButton"..i.."Timestamp"];
-		buttonText:SetText(Me.Format_TimeStamp( timestamp ))
-		local buttonText = _G["DiceMasterRollTrackerButton"..i.."Target"];
-		if target == 0 or not target then
-			buttonText:SetText("")
-		else
-			buttonText:SetText("|TInterface/TARGETINGFRAME/UI-RaidTargetingIcon_"..target..":16|t")
-		end
-		
-		-- Highlight the correct who
-		if ( DiceMasterRollTracker.selected == rollIndex ) then
-			button:LockHighlight();
-		elseif DiceMasterRollFrame.DetailFrame:IsShown() and DiceMasterRollTracker.selectedName == name then
-			button:LockHighlight();
-		else
-			button:UnlockHighlight();
-		end
-		
-		if ( rollIndex > #Me.SavedRolls ) then
-			button:Hide();
-		else
-			button:Show();
-		end
-		
 	end
 	
 	FauxScrollFrame_Update(DiceMasterRollTrackerScrollFrame, #Me.SavedRolls, 17, 16, nil, nil, nil, nil, nil, nil, true );
@@ -1856,6 +1872,13 @@ function Me.OnRollMessage( name, you, count, sides, mod, roll, rollType )
 	if you then
 		name = UnitName("player")
 	end
+	if type(name) == "string" then
+		name = name:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")
+		name = name:match("(.+)%-") or name
+	end
+	if not name or name == "" then
+		return
+	end
 	
 	if not rollType then
 		rollType = "--"
@@ -1863,7 +1886,7 @@ function Me.OnRollMessage( name, you, count, sides, mod, roll, rollType )
 	
 	local dice = Me.FormatDiceType( count, sides, mod )
 	
-	if roll and UnitIsPlayer( name ) then
+	if roll then
 		roll = roll + mod
 		if not Me.HistoryRolls[name] then
 			Me.HistoryRolls[name] = {}
@@ -1914,10 +1937,17 @@ function Me.OnVanillaRollMessage( name, roll, min, max )
 	if not name or not roll or not min or not max then
 		return
 	end
+	if type(name) == "string" then
+		name = name:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")
+		name = name:match("(.+)%-") or name
+	end
+	if name == "" then
+		return
+	end
 	
 	local dice = ( min .. "-" .. max )
 	
-	if roll and UnitIsPlayer( name ) then
+	if roll then
 		if not Me.HistoryRolls[name] then
 			Me.HistoryRolls[name] = {}
 		end
@@ -1971,6 +2001,10 @@ function Me.OnChatMessage( message, sender )
 		{"white", "skull", "rt8"}
 	}
 	
+	if type(sender) ~= "string" or sender == "" then
+		return
+	end
+	sender = sender:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")
 	if sender:find("-") then
 		-- this is the best xrealm support ur gonna get :)
 		sender = sender:match( "(.+)%-")
