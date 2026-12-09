@@ -9,6 +9,61 @@
 local Me      = DiceMaster4
 local Profile = Me.Profile
 
+-- =========================================================================
+-- FUNCIONES DE LAS PESTAÑAS NUEVAS (Stats y Spellbook)
+-- =========================================================================
+
+-- Estas funciones las tenemos en Forever. Las copiamos aquí para que el
+-- TraitEditor de Retail las pueda usar.
+
+function Me.TraitEditor_ShowStats()
+    -- Ocultar todas las pestañas
+    DiceMasterTraitsFrame:Hide()
+    DiceMasterSkillFrame:Hide()
+    DiceMasterPetFrame:Hide()
+    DiceMasterTraitEditorInventoryFrame:Hide()
+    DiceMasterTraitEditorShopFrame:Hide()
+    DiceMasterTraitEditorBankFrame:Hide()
+    if DiceMasterSpellbookFrame then DiceMasterSpellbookFrame:Hide() end
+    if DiceMasterStatsFrame then DiceMasterStatsFrame:Hide() end
+    
+    -- Mostrar Stats
+    if DiceMasterStatsFrame then
+        DiceMasterStatsFrame:Show()
+        Me.StatsFrame_Update() -- Función de Forever
+    end
+    
+    -- Actualizar título y retrato
+    Me.editor.TitleContainer.TitleText:SetText(L["Estatus"])
+    Me.editor.PortraitContainer.portrait:SetTexture("Interface/AddOns/DiceMaster/Texture/TraitFrameIcon")
+    
+    -- Actualizar pestañas
+    PanelTemplates_SetTab(Me.editor, 0)
+    DiceMasterTraitEditorStatsTab:SetChecked(true)
+    DiceMasterTraitEditorSpellbookTab:SetChecked(false)
+end
+
+function Me.TraitEditor_ShowSpellbook()
+    -- Ocultar todas las pestañas
+    DiceMasterTraitsFrame:Hide()
+    DiceMasterSkillFrame:Hide()
+    DiceMasterPetFrame:Hide()
+    DiceMasterTraitEditorInventoryFrame:Hide()
+    DiceMasterTraitEditorShopFrame:Hide()
+    DiceMasterTraitEditorBankFrame:Hide()
+    if DiceMasterStatsFrame then DiceMasterStatsFrame:Hide() end
+    if DiceMasterSpellbookFrame then DiceMasterSpellbookFrame:Show() end
+    
+    -- Actualizar título y retrato
+    Me.editor.TitleContainer.TitleText:SetText(L["Spells"])
+    Me.editor.PortraitContainer.portrait:SetTexture("Interface/AddOns/DiceMaster/Texture/SkillsFrameIcon")
+    
+    -- Actualizar pestañas
+    PanelTemplates_SetTab(Me.editor, 0)
+    DiceMasterTraitEditorStatsTab:SetChecked(false)
+    DiceMasterTraitEditorSpellbookTab:SetChecked(true)
+end
+
 Me.editing_trait = 1
 Me.statType = nil
 
@@ -1767,7 +1822,7 @@ function Me.SkillFrame_CreateDefaults()
 	
 	Me.SkillFrame_UpdateSkills();
 	DiceMasterTraitEditor.NoSkillsWarning:Hide();
-		Me.PrintMessage( L["|cFF8080ffYou have gained %d new skills.|r"]:format( #Profile.skills ), "SYSTEM" )   -- >>> l10n esES
+		Me.PrintMessage( L["|cFF8080ffYou have gained %d new skills.|r"]:format( #Profile.skills ), "SYSTEM" )   
 end
 
 function Me.SkillFrame_CreateWoWJdR()
@@ -3189,3 +3244,42 @@ function Me.TraitEditor_Open()
 	Me.editor:Show()
 end
  
+function Me.TraitEditor_ShowTab( tabName )
+    -- 1. Ocultar TODOS los marcos posibles
+    DiceMasterTraitsFrame:Hide()
+    DiceMasterSkillFrame:Hide()
+    DiceMasterPetFrame:Hide()
+    DiceMasterTraitEditorInventoryFrame:Hide()
+    DiceMasterTraitEditorShopFrame:Hide()
+    DiceMasterTraitEditorBankFrame:Hide()
+    if DiceMasterStatsFrame then DiceMasterStatsFrame:Hide() end
+    if DiceMasterSpellbookFrame then DiceMasterSpellbookFrame:Hide() end
+    
+    -- 2. Ocultar el fondo del TraitEditor, la barra de formato y los botones de rasgos
+    Me.editor.Inset:Hide()
+    Me.editor.Bg:Hide()
+    if DiceMasterTraitEditorFormatBar then DiceMasterTraitEditorFormatBar:Hide() end
+    DiceMasterTraitEditor.NoSkillsWarning:Hide()
+    for i = 1, 5 do
+        Me.editor.trait_buttons[i]:Hide()
+    end
+
+    -- 3. Mostrar el marco seleccionado
+    if tabName == "Stats" then
+        Me.TraitEditor_ShowStats()
+    elseif tabName == "Spellbook" then
+        Me.TraitEditor_ShowSpellbook()
+    elseif tabName == "Traits" then
+        -- ... (el resto de la lógica original de Retail para Traits)
+    elseif tabName == "Skills" then
+        -- ... (el resto de la lógica original de Retail para Skills)
+    elseif tabName == "Pet" then
+        -- ... (el resto de la lógica original de Retail para Pet)
+    elseif tabName == "Inventory" then
+        -- ... (el resto de la lógica original de Retail para Inventory)
+    elseif tabName == "Shop" then
+        -- ... (el resto de la lógica original de Retail para Shop)
+    elseif tabName == "Bank" then
+        -- ... (el resto de la lógica original de Retail para Bank)
+    end
+end

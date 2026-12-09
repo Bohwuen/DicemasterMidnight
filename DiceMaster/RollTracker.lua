@@ -21,7 +21,7 @@ if not Me.SavedRolls then
 end
 Me.HistoryRolls = {}
 
--- >>> l10n esES
+
 local WORLD_MARKER_NAMES = {
 	L["|TInterface\\TargetingFrame\\UI-RaidTargetingIcon_1:14:14|t |cffffff00Gold|r World Marker"]; -- [1]
 	L["|TInterface\\TargetingFrame\\UI-RaidTargetingIcon_2:14:14|t |cffff7f3fOrange|r World Marker"]; -- [2]

@@ -219,7 +219,7 @@ end
 
 function Me.RollBanner_SendBanner()
 	
-	-- >>> l10n esES
+
 	if DiceMasterRollBanner:IsShown() then
 		UIErrorsFrame:AddMessage( L["A banner is already playing."], 1.0, 0.0, 0.0 );
 		return
@@ -391,7 +391,7 @@ function Me.RollBanner_OnBanner( data, dist, sender )
 			DiceMasterTurnTracker.TurnTitle:SetText( data.ti )
 			Me.SetupTooltip( DiceMasterTurnTracker, nil, "|cFFffd100"..data.ti )
 				
-			-- >>> l10n esES
+		
 			if data.cr then
 				DiceMasterTurnTracker.TurnTotal:SetText( L["Round %d"]:format( data.cr ) )
 			end

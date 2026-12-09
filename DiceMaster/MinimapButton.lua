@@ -8,7 +8,6 @@ Me.MinimapButton = {}
 
 local LDB    = LibStub:GetLibrary( "LibDataBroker-1.1" )
 local DBIcon = LibStub:GetLibrary( "LibDBIcon-1.0"     )
--- >>> l10n esES — locale
 local L = LibStub("AceLocale-3.0"):GetLocale("DiceMaster", true)
 
 -------------------------------------------------------------------------------
@@ -98,7 +97,6 @@ function Me.MinimapButton:OnEnter( frame )
 	GameTooltip:ClearLines()
 	GameTooltip:AddDoubleLine( "DiceMaster", Me.version, 1, 1, 1, 1, 1, 1 )
 	GameTooltip:AddLine( " " )
--- >>> l10n esES
 	GameTooltip:AddLine( L["|cff00ff00Left-click|r to toggle panel."], 1, 1, 1 )
 	GameTooltip:AddLine( L["|cff00ff00Right-click|r for configuration."], 1, 1, 1 )
 	GameTooltip:AddLine( L["|cff00ff00Shift+Click|r to toggle unit frames."], 1, 1, 1 )

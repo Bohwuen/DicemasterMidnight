@@ -8,7 +8,7 @@
 
 local Me = DiceMaster4
 
--- >>> l10n esES
+
 -- Claves de categoría ("Default", "Class", "Quality") NO se traducen
 -- (son claves internas de menú). El texto visible se traduce al mostrarlo.
 local PRESET_COLOUR_OPTIONS = {

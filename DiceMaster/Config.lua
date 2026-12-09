@@ -175,7 +175,7 @@ end
 -------------------------------------------------------------------------------
 
 -------------------------------------------------------------------------------
--- >>> l10n esES — Shared skin labels for Resource Bar and Progress Bar.
+-- Shared skin labels for Resource Bar and Progress Bar.
 -- Atlas/token keys stay untouched; only the user-visible labels are localized.
 -- Both chargesSymbol and moraleSymbol reference this single table.
 -------------------------------------------------------------------------------
@@ -258,14 +258,14 @@ local SYMBOL_VALUES = {
 			-----------------------------------------------------------------------
 			header = {
 				order = 0;
-				-- >>> l10n esES
+			
 				name  = L["Configure the core settings for DiceMaster."];
 				type  = "description";
 			};
 
 			mmicon = {
 				order = 1;
-				-- >>> l10n esES
+			
 				name  = L["Enable Minimap Icon"];
 				desc  = L["Enable the DiceMaster minimap icon."];
 				type  = "toggle";
@@ -275,7 +275,7 @@ local SYMBOL_VALUES = {
 	
 			uiScale = {
 				order     = 4;
-				-- >>> l10n esES
+			
 				name      = L["UI Scale"];
 				desc      = L["Change the size of the Dice Panel, Health and Resource bars, Target, and Progress Bar frames."];
 				type      = "range";
@@ -293,7 +293,7 @@ local SYMBOL_VALUES = {
 			
 			showUses = {
 				order = 5;
-				-- >>> l10n esES
+			
 				name  = L["Show Remaining Uses on Dice Panel"];
 				desc  = L["Show the number of remaining uses for traits on the Dice Panel."];
 				type  = "toggle";
@@ -308,7 +308,7 @@ local SYMBOL_VALUES = {
 			
 			resetUses = {
 				order = 6;
-				-- >>> l10n esES
+			
 				name  = L["Reset Trait Uses"];
 				desc  = L["Reset the cooldown and number of remaining uses for traits on the Dice Panel."];
 				type  = "execute";
@@ -338,7 +338,7 @@ local SYMBOL_VALUES = {
 			
 			hideInspect = {
 				order = 7;
-				-- >>> l10n esES
+			
 				name  = L["Hide Target Frame When Hidden"];
 				desc  = L["Hide the Target Frame when the Dice Panel is hidden."];
 				type  = "toggle";
@@ -352,7 +352,7 @@ local SYMBOL_VALUES = {
 			
 			hideStats = {
 				order = 8;
-				-- >>> l10n esES
+			
 				name  = L["Hide Inspect Button on Target Frame"];
 				desc  = L["Hide the Inspect button from the Target Frame."];
 				type  = "toggle";
@@ -366,7 +366,7 @@ local SYMBOL_VALUES = {
 			
 			hidePet = {
 				order = 9;
-				-- >>> l10n esES
+			
 				name  = L["Hide Pet Frame on Target Frame"];
 				desc  = L["Hide the Pet Portrait Frame from the Target Frame."];
 				type  = "toggle";
@@ -380,7 +380,7 @@ local SYMBOL_VALUES = {
 			
 			hideTips = {
 				order = 10;
-				-- >>> l10n esES
+			
 				name  = L["Enable Enhanced Tooltips"];
 				desc  = L["Enable helpful DiceMaster term definitions next to trait tooltips."];
 				type  = "toggle";
@@ -393,7 +393,7 @@ local SYMBOL_VALUES = {
 			
 			hideTypeTracker = {
 				order = 11;
-				-- >>> l10n esES
+			
 				name  = L["Enable Typing Tracker"];
 				desc  = L["Enable the Typing Tracker to alert you when group members are writing in say, emote, party, and raid."];
 				type  = "toggle";
@@ -407,7 +407,7 @@ local SYMBOL_VALUES = {
 			
 			enableTurnTracker = {
 				order = 12;
-				-- >>> l10n esES
+			
 				name  = L["Enable Combat Turn Tracker"];
 				desc  = L["Displays the Turn Tracker frame when turn-based combat begins."];
 				width = "full";
@@ -423,7 +423,7 @@ local SYMBOL_VALUES = {
 			
 			allowSounds = {
 				order = 13;
-				-- >>> l10n esES
+			
 				name  = L["Allow Sounds from Other Players"];
 				desc  = L["Allow other players to play sound effects."];
 				type  = "toggle";
@@ -436,7 +436,7 @@ local SYMBOL_VALUES = {
 			
 			allowEffects = {
 				order = 14;
-				-- >>> l10n esES
+			
 				name  = L["Allow Effects from Other Players"];
 				desc  = L["Allow other players to send you fullscreen visual effects."];
 				type  = "toggle";
@@ -449,7 +449,7 @@ local SYMBOL_VALUES = {
 			
 			allowIcons = {
 				order = 15;
-				-- >>> l10n esES
+			
 				name  = L["Display Icons in Chat"];
 				desc  = L["Display icons linked by players in public chat channels."];
 				type  = "toggle";
@@ -462,7 +462,7 @@ local SYMBOL_VALUES = {
 			
 			enableEmojis = {
 				order = 16;
-				-- >>> l10n esES
+			
 				name  = L["Enable autocomplete for emojis."];
 				desc  = L["Display an autocomplete field above your chat bar when you start typing an emoji."];
 				type  = "toggle";
@@ -475,7 +475,7 @@ local SYMBOL_VALUES = {
 			
 			enableRoundBanners = {
 				order = 17;
-				-- >>> l10n esES
+			
 				name  = L["Allow Roll Prompt Banners"];
 				desc  = L["Allow the group leader to send you visual prompts when it's your turn to roll."];
 				type  = "toggle";
@@ -488,7 +488,7 @@ local SYMBOL_VALUES = {
 			
 			enableMapNodes = {
 				order = 18;
-				-- >>> l10n esES
+			
 				name  = L["Display Group Leader's Map Nodes"];
 				desc  = L["Display the group leader's map nodes when you're in a party or raid."];
 				type  = "toggle";
@@ -502,7 +502,7 @@ local SYMBOL_VALUES = {
 
 			enableD10 = {
 				order = 19;
-				-- >>> l10n esES
+			
 				name  = L["Enable D10 Mode"];
 				desc  = L["Enable Dice 10 mode."];
 				type  = "toggle";
@@ -522,7 +522,7 @@ local SYMBOL_VALUES = {
 			
 			discordLink = {
 				order = 21;
-				-- >>> l10n esES
+			
 				name  = L["Discord (click and copy the link)"];
 				desc  = L["Link to the DiceMaster Discord. Select the text and press Ctrl+C to copy it."];
 				type  = "input";
@@ -545,14 +545,14 @@ Me.configOptionsCharges = {
 		-----------------------------------------------------------------------
 		header = {
 			order = 0;
-			-- >>> l10n esES
+		
 			name  = L["Configure the Health, Mana, and Resource Bars."];
 			type  = "description";
 		};
 		
 		healthIcons = {
 			order = 1;
-			-- >>> l10n esES
+		
 			name  = L["Use Hearthstone Style Meters Instead"];
 			desc  = L["Toggles whether to use the default health bar or the Hearthstone style health and mana meters.|n|n(The meters anchor to the PlayerFrame and TargetFrame by default.)"];
 			width = "full";
@@ -568,7 +568,7 @@ Me.configOptionsCharges = {
 		};
 		
 		healthGroup = {
-			-- >>> l10n esES
+		
 			name     = L["Health Bar"];
 			inline   = true;
 			order    = 12;
@@ -576,7 +576,7 @@ Me.configOptionsCharges = {
 			args = {
 				healthCurrent = {
 					order = 10;
-					-- >>> l10n esES
+				
 					name  = L["Current Health"];
 					desc  = L["The current amount of health that this character has."];
 					type  = "range"; 
@@ -595,7 +595,7 @@ Me.configOptionsCharges = {
 			  
 				healthMax = {
 					order = 20;
-					-- >>> l10n esES
+				
 					name  = L["Maximum Health"];
 					desc  = L["The maximum amount of health that this character can have."];
 					type  = "range"; 
@@ -619,7 +619,7 @@ Me.configOptionsCharges = {
 		};
 		
 		manaGroup = {
-			-- >>> l10n esES
+		
 			name     = L["Mana Bar"];
 			inline   = true;
 			order    = 13;
@@ -627,7 +627,7 @@ Me.configOptionsCharges = {
 			args = {
 				manaCurrent = {
 					order = 10;
-					-- >>> l10n esES
+				
 					name  = L["Current Mana"];
 					desc  = L["The current amount of mana that this character has."];
 					type  = "range"; 
@@ -646,7 +646,7 @@ Me.configOptionsCharges = {
 			  
 				manaMax = {
 					order = 20;
-					-- >>> l10n esES
+				
 					name  = L["Maximum Mana"];
 					desc  = L["The maximum amount of mana that this character can have."];
 					type  = "range"; 
@@ -669,12 +669,12 @@ Me.configOptionsCharges = {
 				
 				manaType = {
 					order = 70;
-					-- >>> l10n esES
+				
 					name  = L["Resource Type"];
 					desc  = L["Choose the type of resource used by the mana bar."];
 					type  = "select"; 
 					style = "dropdown";
-					-- >>> l10n esES
+				
 					values = {
 						["Mana"]       = L["Mana"],
 						["Energy"]     = L["Energy"],
@@ -700,7 +700,7 @@ Me.configOptionsCharges = {
 	
 		enableCharges = {
 			order = 14;
-			-- >>> l10n esES
+		
 			name  = L["Enable Resource Bar"];
 			desc  = L["Enable usage of the custom resource bar."];
 			width = "full";
@@ -714,7 +714,7 @@ Me.configOptionsCharges = {
 		};
 
 		chargesGroup = {
-			-- >>> l10n esES
+		
 			name     = L["Resource Bar"];
 			inline   = true;
 			order    = 15;
@@ -723,7 +723,7 @@ Me.configOptionsCharges = {
 			args = {
 				chargesName = {
 					order = 20;
-					-- >>> l10n esES
+				
 					name  = L["Resource Name"];
 					desc  = L["Name of the custom resource. Examples: Holy Power, Rage, Adrenaline."];
 					type  = "input";
@@ -736,7 +736,7 @@ Me.configOptionsCharges = {
 				
 				chargesColor = {
 					order = 30;
-					-- >>> l10n esES
+				
 					name  = L["Resource Color"];
 					desc  = L["Color of the custom resource bar."];
 					type  = "color";
@@ -753,7 +753,7 @@ Me.configOptionsCharges = {
 			  
 				chargesMax = {
 					order = 40;
-					-- >>> l10n esES
+				
 					name  = L["Maximum Resource"];
 					desc  = L["The maximum possible amount for this custom resource."];
 					type  = "range"; 
@@ -770,7 +770,7 @@ Me.configOptionsCharges = {
 				
 				chargesMaxTwo = {
 					order = 50;
-					-- >>> l10n esES
+				
 					name  = L["Maximum Resource"];
 					desc  = L["The maximum amount of resource that this character can accumulate."];
 					type  = "range";
@@ -790,7 +790,7 @@ Me.configOptionsCharges = {
 				
 				chargesTooltip = {
 					order = 60;
-					-- >>> l10n esES
+				
 					name  = L["Resource Description"];
 					desc  = L["A description for the custom resource bar tooltip."];
 					type  = "input";
@@ -805,12 +805,12 @@ Me.configOptionsCharges = {
 				
 				chargesSymbol = {
 					order = 70;
-					-- >>> l10n esES
+				
 					name  = L["Resource Bar Skin"];
 					desc  = L["Custom skin for the custom resource bar."];
 					type  = "select"; 
 					style = "dropdown";
-					-- >>> l10n esES
+				
 					values = SYMBOL_VALUES;
 					set   = function( info, val ) 
 						Me.db.profile.charges.symbol = val
@@ -835,7 +835,7 @@ Me.configOptionsCharges = {
 				
 				chargesFlash = {
 					order = 80;
-					-- >>> l10n esES
+				
 					name  = L["Flash When Resource Bar is Full"];
 					desc  = L["Toggle whether the custom resource bar flashes when filled."];
 					width = "full";
@@ -849,7 +849,7 @@ Me.configOptionsCharges = {
 				
 				chargesPos = {
 					order = 90;
-					-- >>> l10n esES
+				
 					name  = L["Anchor Below Health Bar"];
 					desc  = L["Move your custom resource bar so that it's positioned beneath your health bar."];
 					width = "full";
@@ -901,14 +901,14 @@ Me.configOptionsCharges = {
 		-----------------------------------------------------------------------
 		header = {
 			order = 0;
-			-- >>> l10n esES
+		
 			name  = L["Configure the Progress Bar frame."];
 			type  = "description";
 		};
 		
 		enableMorale = {
 			order = 15;
-			-- >>> l10n esES
+		
 			name  = L["Enable Progress Bar"];
 			desc  = L["Enable usage of a group-wide progress bar when you are leader."];
 			width = "full";
@@ -921,7 +921,7 @@ Me.configOptionsCharges = {
 		};
 		
 		moraleGroup = {
-			-- >>> l10n esES
+		
 			name     = L["Dungeon Master Settings"];
 			inline   = true;
 			order    = 16;
@@ -929,14 +929,14 @@ Me.configOptionsCharges = {
 			args = {
 				header = {
 					order = 0;
-					-- >>> l10n esES
+				
 					name  = L["These settings only take effect when you are the leader of your party or raid."];
 					type  = "description";
 				};
 			
 				moraleName = {
 					order = 20;
-					-- >>> l10n esES
+				
 					name  = L["Progress Bar Name"];
 					desc  = L["Name of the progress bar. Examples: Morale, Sanity, Shield Integrity."];
 					type  = "input";
@@ -949,7 +949,7 @@ Me.configOptionsCharges = {
 				
 				moraleColor = {
 					order = 30;
-					-- >>> l10n esES
+				
 					name  = L["Progress Bar Color"];
 					desc  = L["Color of the progress bar."];
 					type  = "color";
@@ -966,12 +966,12 @@ Me.configOptionsCharges = {
 				
 				moraleSymbol = {
 					order = 40;
-					-- >>> l10n esES
+				
 					name  = L["Progress Bar Skin"];
 					desc  = L["Custom skin for the progress bar."];
 					type  = "select"; 
 					style = "dropdown";
-					-- >>> l10n esES
+				
 					values = SYMBOL_VALUES;
 					set   = function( info, val ) 
 						Me.db.profile.morale.symbol = val
@@ -982,7 +982,7 @@ Me.configOptionsCharges = {
 				
 				moraleTooltip = {
 					order = 50;
-					-- >>> l10n esES
+				
 					name  = L["Progress Bar Description"];
 					desc  = L["A description for the progress bar tooltip."];
 					type  = "input";
@@ -997,7 +997,7 @@ Me.configOptionsCharges = {
 				
 				moraleCount = {
 					order = 60;
-					-- >>> l10n esES
+				
 					name  = L["Default Value"];
 					desc  = L["The default value of the progress bar."];
 					type  = "range"; 
@@ -1013,7 +1013,7 @@ Me.configOptionsCharges = {
 				
 				moraleStep = {
 					order = 70;
-					-- >>> l10n esES
+				
 					name  = L["Increase/Decrease Value"];
 					desc  = L["The amount that is added/removed when the progress bar is clicked."];
 					type  = "range"; 
@@ -1029,7 +1029,7 @@ Me.configOptionsCharges = {
 				
 				moraleScale = {
 					order     = 80;
-					-- >>> l10n esES
+				
 					name      = L["Progress Bar Scale"];
 					desc      = L["Change the size of the Progress Bar frame."];
 					type      = "range";
@@ -1056,7 +1056,7 @@ Me.configOptionsUnitFrames = {
 	args = {
 		header = {
 			order = 0;
-			-- >>> l10n esES
+		
 			name  = L["Configure the unit frames module."];
 			type  = "description";
 		};
@@ -1064,7 +1064,7 @@ Me.configOptionsUnitFrames = {
 		-- >>> PORT 5.2.1 — semántica clara: hidden controla ocultación
 		enableUnitFrames = {
 			order = 10;
-			-- >>> l10n esES
+		
 			name  = L["Enable Unit Frames"];
 			desc  = L["Display the custom unit frames panel."];
 			width = "full";
@@ -1079,7 +1079,7 @@ Me.configOptionsUnitFrames = {
 
 		unitFramesScale = {
 			order     = 20;
-			-- >>> l10n esES
+		
 			name      = L["Unit Frames Scale"];
 			desc      = L["Change the size of the unit frames panel."];
 			type      = "range";
@@ -1097,7 +1097,7 @@ Me.configOptionsUnitFrames = {
 
 		miniFrames = {
 			order = 30;
-			-- >>> l10n esES
+		
 			name  = L["Mini Frames"];
 			desc  = L["Use the compact version of the unit frames."];
 			width = "double";
@@ -1111,7 +1111,7 @@ Me.configOptionsUnitFrames = {
 
 		allowBuffs = {
 			order = 40;
-			-- >>> l10n esES
+		
 			name  = L["Allow Buffs from Other Players"];
 			desc  = L["Allow other players to apply buffs to your unit frames."];
 			width = "double";
@@ -1122,7 +1122,7 @@ Me.configOptionsUnitFrames = {
 
 		bloodEffects = {
 			order = 50;
-			-- >>> l10n esES
+		
 			name  = L["Blood Effects"];
 			desc  = L["Display blood effects on unit frames."];
 			width = "double";
@@ -1133,7 +1133,7 @@ Me.configOptionsUnitFrames = {
 
 		talkingHeads = {
 			order = 60;
-			-- >>> l10n esES
+		
 			name  = L["Talking Heads"];
 			desc  = L["Display talking heads for NPC dialogue."];
 			width = "double";
@@ -1144,7 +1144,7 @@ Me.configOptionsUnitFrames = {
 
 		allowAssistantTalkingHeads = {
 			order = 70;
-			-- >>> l10n esES
+		
 			name  = L["Assistant Talking Heads"];
 			desc  = L["Allow party assistants to use talking heads."];
 			width = "double";
@@ -1155,7 +1155,7 @@ Me.configOptionsUnitFrames = {
 
 		soundEffects = {
 			order = 80;
-			-- >>> l10n esES
+		
 			name  = L["Sound Effects"];
 			desc  = L["Enable sound effects on unit frames."];
 			width = "double";
@@ -1174,14 +1174,14 @@ Me.configOptionsManager = {
 		-----------------------------------------------------------------------
 		header = {
 			order = 0;
-			-- >>> l10n esES
+		
 			name  = L["Configure the Dungeon Manager settings."];
 			type  = "description";
 		};
 		
 		hideTracker = {
 			order = 10;
-			-- >>> l10n esES
+		
 			name  = L["Enable Dungeon Manager"];
 			desc  = L["Enable the Dungeon Manager frame to keep track of your group's rolls, view group-wide notes, and access map nodes."];
 			type  = "toggle";
@@ -1199,7 +1199,7 @@ Me.configOptionsManager = {
 		
 		trackerScale = {
 			order     = 20;
-			-- >>> l10n esES
+		
 			name      = L["Dungeon Manager Scale"];
 			desc      = L["The size of the Dungeon Manager frame."];
 			type      = "range";
@@ -1216,12 +1216,12 @@ Me.configOptionsManager = {
 		
 		trackerAnchor = {
 			order = 30;
-			-- >>> l10n esES
+		
 			name  = L["Details Frame Anchor"];
 			desc  = L["Choose whether the Detail Frame is anchored on the left or right."];
 			type  = "select"; 
 			style = "radio";
-			-- >>> l10n esES
+		
 			values = {
 				["LEFT"]  = L["Left"],
 				["RIGHT"] = L["Right"],
@@ -1235,7 +1235,7 @@ Me.configOptionsManager = {
 		
 		trackerKeybind = {
 			order     = 40;
-			-- >>> l10n esES
+		
 			name	  = L["Toggle Key"];
 			desc      = L["Set a keybinding for the Dungeon Manager frame."];
 			type      = "keybinding";
@@ -1253,7 +1253,7 @@ function Me.SetupDB()
 	local acedb = LibStub( "AceDB-3.0" )
   
 	Me.db = acedb:New( "DiceMaster4_Saved", DB_DEFAULTS )
-	-- >>> l10n esES — Seed localized defaults for a brand-new profile
+ --— Seed localized defaults for a brand-new profile
 local function SeedLocalizedDefaults()
     local p = Me.db.profile
     -- Only touch values if they still equal the EN default (i.e. untouched).
@@ -1309,7 +1309,7 @@ SeedLocalizedDefaults()
 	--Settings.RegisterAddOnCategory(category)
 	--Me.DCS_CATEGORY_ID = category:GetID()  -- This is where we had the numeric ID
 	
-	-- >>> l10n esES
+
 	Me.configCharges     = AceConfigDialog:AddToBlizOptions( "Health/Resource Bars", L["Health/Resource Bars"], "DiceMaster" )
 	Me.configProgressBar = AceConfigDialog:AddToBlizOptions( "Progress Bar",         L["Progress Bar"],         "DiceMaster" )
 	Me.configManager     = AceConfigDialog:AddToBlizOptions( "Dungeon Manager",      L["Dungeon Manager"],      "DiceMaster" )
@@ -1400,4 +1400,14 @@ function Me.ApplyConfig( onload )
 	Me.TraitEditor_UpdateInventory()
 	Me.ShopFrame_Update()	
 	Me.UpdatePanelTraits()
+	-- Actualizar el libro de hechizos del perfil activo.
+	if Me.Spellbook_Init then
+		Me.Spellbook_Init()
+	end
+
+	if Me.Spellbook_Update then
+		Me.Spellbook_Update()
+	elseif Me.Spellbook_UpdateGrid then
+		Me.Spellbook_UpdateGrid()
+	end
 end

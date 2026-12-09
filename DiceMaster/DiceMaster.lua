@@ -32,7 +32,7 @@ local Profile = Me.Profile
 local EditModeExpanded = LibStub:GetLibrary("EditModeExpanded-1.0")
 Me.EditModeFrames = {};
 
--- >>> l10n esES — Locale global. Todos los archivos del addon usan `L[...]`.
+ -- Locale global. Todos los archivos del addon usan `L[...]`.
 L = LibStub("AceLocale-3.0"):GetLocale("DiceMaster", true)
 -------------------------------------------------------------------------------
 -- Constants/Options
@@ -517,7 +517,6 @@ end
 --
 -- @param castTime 	Cast Time index.
 --
--- >>> l10n esES — clave INSTANT revertida; valores visibles
 local TRAIT_CAST_TIME = {
 	["INSTANT"] = L["Instant"]; ["CHANNELED"] = L["Channeled"]; ["TURN1"] = L["1 turn cast"]; ["TURN2"] = L["2 turns cast"]; ["TURN3"] = L["3 turns cast"]; ["TURN4"] = L["4 turns cast"]; ["TURN5"] = L["5 turns cast"];
 }
@@ -546,7 +545,6 @@ end
 --
 -- @param cooldown 		Cooldown index.
 --
--- >>> l10n esES — valores visibles
 local TRAIT_COOLDOWN = {
 	["NONE"] = L["(None)"]; ["15S"] = L["15 sec"]; ["20S"] = L["20 sec"]; ["30S"] = L["30 sec"]; ["1M"] = L["1 min"]; ["2M"] = L["2 min"]; ["3M"] = L["3 min"]; ["4M"] = L["4 min"]; ["5M"] = L["5 min"]; ["10M"] = L["10 min"]; ["15M"] = L["15 min"]; ["20M"] = L["20 min"]; ["30M"] = L["30 min"]; ["1H"] = L["1 hour"]; ["2H"] = L["2 hour"]; ["3H"] = L["3 hour"]; ["4H"] = L["4 hour"]; ["5H"] = L["5 hour"]; ["1D"] = L["1 day"]; ["2D"] = L["2 day"]; ["3D"] = L["3 day"]; ["4D"] = L["4 day"]; ["5D"] = L["5 day"]; ["1W"] = L["1 week"]; ["1T"] = L["1 turn"]; ["2T"] = L["2 turn"]; ["3T"] = L["3 turn"]; ["4T"] = L["4 turn"]; ["5T"] = L["5 turn"]; ["6T"] = L["6 turn"];
 }
@@ -554,7 +552,6 @@ local TRAIT_COOLDOWN = {
 function Me.FormatCooldown( cooldown )	
 	local text = TRAIT_COOLDOWN[cooldown] or ""
 	if ( cooldown ~= "NONE" and text ~= "" ) then
-		-- >>> l10n esES — plantilla
 		text = format( L["%s cooldown"], text )
 	end
 	return text
@@ -1205,7 +1202,6 @@ function Me.GetModifierNamesFromSkillGUID( guid )
 		return
 	end
 
-	-- >>> l10n esES — color en código, texto traducible
 	local modifiers = "|cFFFFD100"..L["Modifiers:"].."|r " .. Me.GetSkillByGUID( skill.skillModifiers[1] )["name"];	
 
 	-- Grab values from skills in the modifiers table
@@ -1243,6 +1239,7 @@ end
 -------------------------------------------------------------------------------
 -- Return total modifiers value for a skill by GUID.
 --
+
 function Me.GetModifiersFromSkillGUID( guid, includeSelf )
 	if not guid then
 		return 0;
@@ -1250,36 +1247,47 @@ function Me.GetModifiersFromSkillGUID( guid, includeSelf )
 
 	local skill = Me.GetSkillByGUID( guid );
 
+	if not skill then
+		return 0;
+	end
+
 	-- Start with the value of the skill itself.
 	local modifiers = 0;
 
-	if skill and includeSelf then
-		modifiers = skill.rank;
+	if includeSelf then
+		modifiers = (tonumber(skill.rank) or 0)
+			+ (tonumber(skill.tempRank) or 0);
 	end
 
 	-- Find any buffs that are boosting this skill...
-	for i = 1,#Profile.buffsActive do
-		if Profile.buffsActive[i].skill and Profile.buffsActive[i].skill == skill.name then
-			modifiers = modifiers + ( Profile.buffsActive[i].skillRank * Profile.buffsActive[i].count );
+	for i = 1, #Profile.buffsActive do
+		if Profile.buffsActive[i].skill
+			and Profile.buffsActive[i].skill == skill.name then
+
+			modifiers = modifiers
+				+ ((tonumber(Profile.buffsActive[i].skillRank) or 0)
+				* (tonumber(Profile.buffsActive[i].count) or 0));
 		end
 	end
 
-	if not( skill and skill.skillModifiers ) then
+	if not skill.skillModifiers then
 		return modifiers;
 	end
-	
+
 	-- Grab values from skills in the modifiers table
-	-- by GUID
+	-- by GUID, including their temporary ranks.
 	for skillIndex = 1, #skill.skillModifiers do
 		for i = 1, #Me.Profile.skills do
 			if Me.Profile.skills[i].guid == skill.skillModifiers[skillIndex] then
-				modifiers = modifiers + Me.GetModifiersFromSkillGUID( Me.Profile.skills[i].guid, true )
+				modifiers = modifiers
+					+ Me.GetModifiersFromSkillGUID(Me.Profile.skills[i].guid, true);
 			end
 		end
 	end
-	
+
 	return modifiers;
 end
+
 
 -------------------------------------------------------------------------------
 -- When the dice button is right-clicked.
@@ -1551,6 +1559,7 @@ function Me:OnEnable()
 	Me.ConvertCollections()
 	Me.Emoji_Init()
 	Me.PostTracker_Init()
+	Me.Spellbook_Init()
 	
 	Me.ApplyKeybindings()
 	Me.ApplyUiScale()

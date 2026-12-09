@@ -24,7 +24,7 @@ function SlashCmdList.DICE( msg, EditBox )
 	
 	if msg == "" then
 		Me.PrintMessage("/dice (rollType or XDY[+/-]Z)", "SYSTEM");
-		-- >>> l10n esES
+	
 		Me.PrintMessage( L["- X is how many dice to roll."], "SYSTEM");
 		Me.PrintMessage( L["- Y is how many sides those dice have."], "SYSTEM");
 		Me.PrintMessage( L["- Z is how much you add/subtract from the total after adding up all the dice."], "SYSTEM");
