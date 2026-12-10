@@ -55,7 +55,7 @@ end
 -- Crea un hechizo nuevo y lo guarda en la base de datos (sin ponerlo en la grid aún)
 
 function Me.Spellbook_CreateSpell(name, icon, desc)
-    local id = DiceMasterSpellDB.nextId
+    local id = Me.SpellDB_GetNextId()
     DiceMasterSpellDB.nextId = id + 1
 
     local spell = {
@@ -183,30 +183,42 @@ function Me.Spellbook_ExportSpell(id)
     
 end
 
+
 -- Importa un hechizo desde Base64 a la biblioteca compartida.
 function Me.Spellbook_ImportSpell(base64)
     if not base64 or base64 == "" then return false end
 
-    -- Decodificamos de Base64.
+    -- Decodificar Base64.
     local decoded = Me:Decode(base64)
     if not decoded then
         print("|cffff0000[DiceMaster]|r Código inválido.")
         return false
     end
 
-    -- Deserializamos.
+    -- Deserializar.
     local success, spell = Me:Deserialize(decoded)
     if not success or type(spell) ~= "table" then
         print("|cffff0000[DiceMaster]|r Código inválido o corrupto.")
         return false
     end
 
-    -- Asignamos un ID global único.
-    local newId = DiceMasterSpellDB.nextId
-    DiceMasterSpellDB.nextId = newId + 1
+    -- Asegurar que la biblioteca está inicializada.
+    DiceMasterSpellDB = DiceMasterSpellDB or {}
+    DiceMasterSpellDB.spells = DiceMasterSpellDB.spells or {}
+
+    -- Recuperar el siguiente ID disponible.
+    local newId = Me.SpellDB_GetNextId()
     spell.id = newId
 
-    -- Guardamos en la biblioteca compartida.
+    while DiceMasterSpellDB.spells[newId] do
+        newId = newId + 1
+    end
+
+    -- Asignar un ID local nuevo.
+    spell.id = newId
+    DiceMasterSpellDB.nextId = newId + 1
+
+    -- Guardar en la biblioteca compartida.
     DiceMasterSpellDB.spells[newId] = spell
 
     print("|cff00ff00[DiceMaster]|r Hechizo importado a la biblioteca compartida: "
@@ -216,7 +228,9 @@ function Me.Spellbook_ImportSpell(base64)
 end
 
 
+
 -- Borra un hechizo de la biblioteca compartida y de las páginas de todos los perfiles.
+
 function Me.Spellbook_DeleteSpell(id)
     local spell = DiceMasterSpellDB.spells[id]
     if not spell then return false end
@@ -243,9 +257,14 @@ function Me.Spellbook_DeleteSpell(id)
         end
     end
 
+    -- Actualizar el siguiente ID disponible.
+    Me.SpellDB_GetNextId()
+
     print("|cff00ff00[DiceMaster]|r Hechizo eliminado de la biblioteca compartida:", name)
+
     return true
 end
+
 
 -- =========================================================================
 -- MENÚ CONTEXTUAL DEL SELECTOR DE HECHIZOS
@@ -688,36 +707,81 @@ function Me.Spellbook_RollEffect(spellID)
             statBonus = Me.Profile.spellHealing or 0
         end
 
-    -- Daño de armas
-    elseif rollType:find("weapon_", 1, true) then
-        local targetWeapon = nil
+        -- Daño de armas
+        elseif rollType:find("weapon_", 1, true) then
 
-        if Me.Profile.weapons then
-            for _, w in ipairs(Me.Profile.weapons) do
-                if rollType == "weapon_right" and w.rightHand then
-                    targetWeapon = w
-                    break
-                elseif rollType == "weapon_left" and w.leftHand then
-                    targetWeapon = w
-                    break
-                elseif rollType == "weapon_twohand" and w.twoHands then
-                    targetWeapon = w
-                    break
-                elseif rollType == "weapon_dual" and w.rightHand and w.leftHand then
-                    targetWeapon = w
-                    break
+            local rightWeapon = nil
+            local leftWeapon = nil
+            local targetWeapon = nil
+
+            if Me.Profile.weapons then
+                for _, w in ipairs(Me.Profile.weapons) do
+                    if w.rightHand then
+                        rightWeapon = w
+                    end
+
+                    if w.leftHand then
+                        leftWeapon = w
+                    end
+
+                    if rollType == "weapon_twohand" and w.twoHands then
+                        targetWeapon = w
+                    end
                 end
             end
-        end
 
-        if targetWeapon then
-            diceToRoll = targetWeapon.roll or "1d6"
-            modifier = tonumber(targetWeapon.damageMod) or 0
-        else
-            print("|cffff0000[DiceMaster]|r No tienes el arma requerida equipada.")
-            return
+            if rollType == "weapon_dual" then
+                -- Comprobar que hay un arma en cada mano
+                if not rightWeapon or not leftWeapon then
+                    print("|cffff0000[DiceMaster]|r Necesitas un arma en cada mano.")
+                    return
+                end
+
+                -- Primera tirada: arma derecha
+                local rightRoll = rightWeapon.roll or "1d6"
+                local rightMod = tonumber(rightWeapon.damageMod) or 0
+
+                if rightMod > 0 then
+                    rightRoll = rightRoll .. "+" .. rightMod
+                elseif rightMod < 0 then
+                    rightRoll = rightRoll .. rightMod
+                end
+
+                Me.Roll(rightRoll, "Daño (mano derecha): " .. spell.name)
+
+                -- Segunda tirada: arma izquierda
+                local leftRoll = leftWeapon.roll or "1d6"
+                local leftMod = tonumber(leftWeapon.damageMod) or 0
+
+                if leftMod > 0 then
+                    leftRoll = leftRoll .. "+" .. leftMod
+                elseif leftMod < 0 then
+                    leftRoll = leftRoll .. leftMod
+                end
+
+                Me.Roll(leftRoll, "Daño (mano izquierda): " .. spell.name)
+
+                Me.Spellbook_Update()
+                return
+
+            elseif rollType == "weapon_right" then
+                targetWeapon = rightWeapon
+
+            elseif rollType == "weapon_left" then
+                targetWeapon = leftWeapon
+
+            elseif rollType == "weapon_twohand" then
+                targetWeapon = targetWeapon
+            end
+
+            if targetWeapon then
+                diceToRoll = targetWeapon.roll or "1d6"
+                modifier = tonumber(targetWeapon.damageMod) or 0
+            else
+                print("|cffff0000[DiceMaster]|r No tienes el arma requerida equipada.")
+                return
+            end
         end
-    end
 
     -- Gestión de cargas generales
     local charges = 0
