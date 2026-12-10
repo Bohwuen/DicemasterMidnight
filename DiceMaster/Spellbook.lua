@@ -663,9 +663,14 @@ end
 -- TIRADA DE DAÑO / SANACIÓN (DOBLE CLIC)
 -- =========================================================================
 
+
+
 function Me.Spellbook_RollEffect(spellID)
     local spell = Me.Spellbook_GetSpell(spellID)
-    if not spell then return end
+    if not spell then
+        print("|cffff0000[DiceMaster]|r Hechizo inexistente.")
+        return
+    end
 
     local diceToRoll = "1d6"
     local modifier = 0
@@ -710,43 +715,90 @@ function Me.Spellbook_RollEffect(spellID)
             modifier = tonumber(targetWeapon.damageMod) or 0
         else
             print("|cffff0000[DiceMaster]|r No tienes el arma requerida equipada.")
-            diceToRoll = "1d1"
+            return
         end
     end
 
-    -- Gestionar cargas
+    -- Gestión de cargas generales
     local charges = 0
+    local consumeCharges = false
 
-    if spell.chargeType == "consume_mod" or spell.chargeType == "consume_dice" then
-        charges = Me.Profile.spellCharges or 0
+    if spell.chargeType == "gain1" then
+        Me.ModifyCharges(1)
+
+    elseif spell.chargeType == "gain2" then
+        Me.ModifyCharges(2)
+
+    elseif spell.chargeType == "consume_mod"
+        or spell.chargeType == "consume_dice" then
+
+        charges = Me.Profile.charges.count or 0
+
+        if charges <= 0 then
+            print("|cffff0000[DiceMaster]|r No tienes cargas para consumir.")
+            return
+        end
+
+        consumeCharges = true
 
         if spell.chargeType == "consume_mod" then
             statBonus = statBonus + charges
+
         elseif spell.chargeType == "consume_dice" then
-            diceToRoll = charges .. "d6"
+            local count, sides, sign, mod =
+                diceToRoll:match("^%s*(%d*)[dD](%d+)([+-]?)(%d*)%s*$")
+
+            if not count then
+                print("|cffff0000[DiceMaster]|r Fórmula de dados no válida: " .. tostring(diceToRoll))
+                return
+            end
+
+            count = count == "" and 1 or tonumber(count)
+            sides = tonumber(sides)
+
+            local originalMod = mod == "" and 0 or tonumber(mod)
+
+            if sign == "-" then
+                originalMod = -originalMod
+            end
+
+            -- Añadir cargas a la cantidad de dados
+            diceToRoll = (count + charges) .. "D" .. sides
+
+            -- Conservar modificador de la fórmula
+            if originalMod > 0 then
+                diceToRoll = diceToRoll .. "+" .. originalMod
+            elseif originalMod < 0 then
+                diceToRoll = diceToRoll .. originalMod
+            end
         end
-
-        Me.Profile.spellCharges = 0
-
-    elseif spell.chargeType == "gain1" then
-        Me.Profile.spellCharges = (Me.Profile.spellCharges or 0) + 1
-
-    elseif spell.chargeType == "gain2" then
-        Me.Profile.spellCharges = (Me.Profile.spellCharges or 0) + 2
     end
 
-    -- Ejecutar tirada
+    -- Construir fórmula final
     local finalMod = modifier + statBonus
     local rollString = diceToRoll
 
     if finalMod > 0 then
         rollString = rollString .. "+" .. finalMod
+    elseif finalMod < 0 then
+        rollString = rollString .. finalMod
     end
 
-    Me.Roll(rollString, "Daño de " .. spell.name)
+    -- Consumir cargas una vez validada la fórmula
+    if consumeCharges then
+        Me.ModifyCharges(-charges)
+    end
+
+    -- Ejecutar tirada
+    local rollLabel = rollType == "spell_healing"
+        and "Sanación de "
+        or "Daño de "
+
+    Me.Roll(rollString, rollLabel .. spell.name)
 
     Me.Spellbook_Update()
 end
+
 
 
 -- Función para llenar el menú con los hechizos de la BD
@@ -973,28 +1025,32 @@ function Me.Spellbook_UpdateGrid()
 
                     ToggleDropDownMenu(1, nil, SpellbookContextMenu, "cursor", 0, 0)
                 else
+
                     -- Gestionar clic simple y doble clic
                     if self.clickTimer then
-                        -- Segundo clic: cancelar prueba y ejecutar efecto
+                        -- Segundo clic: cancelar el lanzamiento y ejecutar el daño
                         self.clickTimer:Cancel()
                         self.clickTimer = nil
 
                         Me.Spellbook_RollEffect(self.spellID)
 
                     else
-                        -- Primer clic: comprobar y consumir maná
-                        if not Me.Spellbook_CheckMana(self.spellID) then
-                            return
-                        end
-
+                        -- Primer clic: esperar para distinguir clic simple de doble
                         local spellID = self.spellID
 
-                        -- Esperar para comprobar si llega un segundo clic
                         self.clickTimer = C_Timer.NewTimer(0.25, function()
                             self.clickTimer = nil
+
+                            -- Comprobar y consumir maná únicamente si es un clic simple
+                            if not Me.Spellbook_CheckMana(spellID) then
+                                return
+                            end
+
+                            -- Ejecutar la tirada de lanzamiento
                             Me.Spellbook_CastSpell(spellID)
                         end)
                     end
+
                 end
             end)
 

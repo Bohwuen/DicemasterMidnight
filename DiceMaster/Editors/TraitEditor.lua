@@ -52,8 +52,13 @@ function Me.TraitEditor_ShowSpellbook()
     DiceMasterTraitEditorShopFrame:Hide()
     DiceMasterTraitEditorBankFrame:Hide()
     if DiceMasterStatsFrame then DiceMasterStatsFrame:Hide() end
-    if DiceMasterSpellbookFrame then DiceMasterSpellbookFrame:Show() end
-    
+		if DiceMasterSpellbookFrame then
+			DiceMasterSpellbookFrame:Show()
+
+			if Me.Spellbook_Update then
+				Me.Spellbook_Update()
+			end
+		end    
     -- Actualizar título y retrato
     Me.editor.TitleContainer.TitleText:SetText(L["Spells"])
     Me.editor.PortraitContainer.portrait:SetTexture("Interface/AddOns/DiceMaster/Texture/SkillsFrameIcon")
